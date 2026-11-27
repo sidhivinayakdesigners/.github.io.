@@ -8,9 +8,10 @@ interface Props {
   canonical?: string;
   schema?: string;
   showNaviMumbaiFooter?: boolean;
+  robots?: string;
 }
 
-const { title, description, canonical = Astro.url.href, schema, showNaviMumbaiFooter = false } = Astro.props;
+const { title, description, canonical = Astro.url.href, schema, showNaviMumbaiFooter = false, robots } = Astro.props;
 const isDev = import.meta.env.DEV;
 ---
 
@@ -22,6 +23,7 @@ const isDev = import.meta.env.DEV;
   <title>{title}</title>
   <meta content={description} name="description" />
   <link href={canonical} rel="canonical" />
+  <slot name="head" />
   
   <!-- Resource Hints & Preconnects for Performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -151,27 +153,20 @@ const isDev = import.meta.env.DEV;
         "https://maps.google.com/maps?cid=14973846516803531003",
         "https://maps.google.com/?cid=6911458856073113523",
         "https://www.indiamart.com/siddhi-vinayak-construction-kharghar-navi-mumbai/",
+        "https://www.justdial.com/Navi-Mumbai/Siddhivinayak-Designers-Opposite-To-Ev-23-Malibu-West-Kopar-Khairane/022PXX22-XX22-251215141536-J4G5_BZDET",
+        "https://www.sulekha.com/siddhivinayak-designers-interiors-kopar-khairane-mumbai-contact-address",
+        "https://www.houzz.in/pro/siddhesh-machale/siddhivinayak-designers-interiors-navi-mumbai",
+        "https://archello.com/brand/siddhivinayak-designer-interiors",
+        "https://architizer.com/firms/siddhivinayak-designer-interiors-interior-designer-in-navi-mumbai/",
         "https://in.pinterest.com/siddhivinayakdesigners/",
         "https://www.linkedin.com/company/siddhivinayak-designers-interiors-interior-designer-in-navi-mumbai/",
         "https://www.instagram.com/siddhivinayakdesigners/",
         "https://www.facebook.com/siddhivinayakdesigners",
         "https://www.youtube.com/@siddhivinayakdesigners",
-        "https://magicpin.in/Navi-Mumbai/Navi-Mumbai/Other/Siddhivinayak-Designers-Interiors-Interior-Designer-In-Navi-Mumbai/store/2cc03a3/",
-        "https://www.quora.com/profile/Siddhesh-Machale",
-        "https://www.quora.com/profile/Siddhesh-Machale/If-you-recently-received-possession-of-a-flat-in-Kharghar-Panvel-Ulwe-or-Kopar-Khairane-here-is-the-realistic-cost-b",
-        "https://www.quora.com/profile/Siddhesh-Machale/What-to-look-for-before-hiring-an-interior-designer-in-Navi-Mumbai-and-my-honest-recommendation-Finding-a-reliable",
-        "https://medium.com/@siddeshmachale",
-        "https://medium.com/@siddeshmachale/how-to-design-a-modern-2bhk-or-3bhk-flat-in-navi-mumbai-without-getting-ripped-off-an-insiders-58ea5166a963",
         "https://www.behance.net/siddheshmachale",
-        "https://www.behance.net/gallery/255610261/4bhk-interior-design-in-navi-mumbai",
-        "https://siddhivinayakdesignerss.blogspot.com/",
-        "https://siddhivinayakdesignerss.blogspot.com/2026/09/when-designing-residential-interiors-in.html",
-        "https://siddhivinayakdesignerss.blogspot.com/2026/09/vastu-shastra-for-flats-in-navi-mumbai.html",
-        "https://siddhivinayakdesignerss.blogspot.com/2026/09/cost-of-2bhk-3bhk-interior-design-in.html",
-        "https://github.com/sidhivinayakdesigners",
-        "https://about.me/siddhivinayakdesigners",
-        "https://siddhivinayakdesigners.substack.com/",
-        "https://siddhivinayakdesigners.substack.com/p/10-crucial-questions-to-ask-before"
+        "https://medium.com/@siddeshmachale",
+        "https://www.quora.com/profile/Siddhesh-Machale",
+        "https://github.com/sidhivinayakdesigners"
       ]
     })}></script>
   )}
@@ -193,7 +188,7 @@ const isDev = import.meta.env.DEV;
     "copyrightNotice": "Siddhivinayak Designer Interiors"
   })}></script>
   
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="robots" content={robots || "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
   <!-- Favicon -->
   <link href="/assets/images/favicon.webp" rel="icon" type="image/png" />
   <link href="/favicon.webp" rel="shortcut icon" type="image/x-icon" />

@@ -1,3 +1,22 @@
 ---
-return Astro.redirect('/cities/interior-designers-navi-mumbai/ghansoli/interior-design-cost/', 301);
+import Layout from '../../layouts/Layout.astro';
+
+const title = "Ghansoli 2BHK & 3BHK Interior Cost Guide | Siddhivinayak";
+const description = "Redirecting to the updated Ghansoli 2BHK, 3BHK & 4BHK interior design cost guide with itemized BOQ pricing.";
+const canonical = "https://siddhivinayakdesigners.in/cities/interior-designers-navi-mumbai/ghansoli/interior-design-cost/";
 ---
+
+<Layout title={title} description={description} canonical={canonical} robots="noindex, follow">
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content="0;url=/cities/interior-designers-navi-mumbai/ghansoli/interior-design-cost/" />
+  </Fragment>
+  <section class="py-5 my-5 bg-white text-center">
+    <div class="container py-5">
+      <h1 class="h2 fw-bold text-dark mb-3">Ghansoli 2BHK &amp; 3BHK Interior Cost Guide</h1>
+      <p class="text-secondary mb-4">This guide has moved to its dedicated Ghansoli pricing hub.</p>
+      <a href="/cities/interior-designers-navi-mumbai/ghansoli/interior-design-cost/" class="btn btn-primary px-4 py-2 fw-bold">
+        Open Ghansoli Cost Guide
+      </a>
+    </div>
+  </section>
+</Layout>

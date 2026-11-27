@@ -1,10 +1,37 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const title = "How It Works - 5 Easy Steps to Dream Home | Siddhivinayak";
-const description = "Discover how Siddhivinayak Designers transforms your home in 5 easy steps - from meeting our top designers to 3D VR design sign-off, factory production, and...";
+const title = "How It Works - 5 Steps to Dream Home | Siddhivinayak";
+const description = "See how Siddhivinayak Designers delivers your Navi Mumbai interior in 5 clear steps from consultation and 3D design to factory build and handover.";
 const canonical = "https://siddhivinayakdesigners.in/how-it-works/";
-const schema = ``;
+const schema = `{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://siddhivinayakdesigners.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Turnkey Home Interior Design Process in Navi Mumbai",
+          "item": "https://siddhivinayakdesigners.in/how-it-works/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Turnkey Home Interior Design Process in Navi Mumbai",
+      "description": "See how Siddhivinayak Designers delivers your Navi Mumbai interior in 5 clear steps from consultation and 3D design to factory build and handover.",
+      "url": "https://siddhivinayakdesigners.in/how-it-works/"
+    }
+  ]
+}`;
 const bodyContent = `<!-- Page Header -->
   <section class="pt-5 pb-3 bg-white border-bottom">
     <div class="container px-4 px-md-5" style="max-width: 1280px;">

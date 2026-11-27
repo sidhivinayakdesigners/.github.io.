@@ -1,10 +1,44 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const title = "Retail &amp; Showrooms Design Navi Mumbai | Siddhivinayak";
-const description = "Bespoke retail space designs, display counters, commercial storage shelving, storefront glass fixtures, and high-impact showroom lighting in Koparkhairne,...";
+const title = "Retail & Showrooms Design Navi Mumbai | Siddhivinayak";
+const description = "Custom retail store and showroom interiors across Navi Mumbai featuring display counters, slat-wall shelving, glass facades & commercial track lighting.";
 const canonical = "https://siddhivinayakdesigners.in/retail-showrooms/";
-const schema = ``;
+const schema = `{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://siddhivinayakdesigners.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Retail & Showroom Interior Design in Navi Mumbai",
+          "item": "https://siddhivinayakdesigners.in/retail-showrooms/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Retail & Showroom Interior Design in Navi Mumbai",
+      "description": "Custom retail store and showroom interiors across Navi Mumbai featuring display counters, slat-wall shelving, glass facades & commercial track lighting.",
+      "url": "https://siddhivinayakdesigners.in/retail-showrooms/",
+      "provider": {
+        "@id": "https://siddhivinayakdesigners.in/#organization"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Navi Mumbai"
+      }
+    }
+  ]
+}`;
 const bodyContent = `<!-- Header Banner -->
   <section class="py-5 bg-dark" style="margin-top: 70px;">
     <div class="container py-4 text-center">

@@ -7,7 +7,11 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/blog/ghansoli-2bhk-3bhk-interior-cost-guide'),
+      filter: (page) =>
+        !page.includes('/blog/ghansoli-2bhk-3bhk-interior-cost-guide') &&
+        !page.includes('/calculator-result') &&
+        !page.includes('/kitchen-calculator-result') &&
+        !page.includes('/wardrobe-calculator-result'),
       serialize(item) {
         item.lastmod = new Date().toISOString();
         return item;

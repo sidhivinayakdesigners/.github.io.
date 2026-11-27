@@ -1,10 +1,44 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const title = "Premium Painting &amp; Textures Navi Mumbai | Siddhivinayak";
-const description = "Professional wall painting services, premium emulsion coatings, custom texture works, and designer wallpaper installations in Koparkhairne, Vashi, and Navi...";
+const title = "Premium Painting & Textures Navi Mumbai | Siddhivinayak";
+const description = "Professional interior wall painting, low-VOC emulsion coatings, textured accent walls & designer wallpapers across Kopar Khairane, Vashi & Kharghar.";
 const canonical = "https://siddhivinayakdesigners.in/painting-textures/";
-const schema = ``;
+const schema = `{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://siddhivinayakdesigners.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Interior Wall Painting & Texture Services in Navi Mumbai",
+          "item": "https://siddhivinayakdesigners.in/painting-textures/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Interior Wall Painting & Texture Services in Navi Mumbai",
+      "description": "Professional interior wall painting, low-VOC emulsion coatings, textured accent walls & designer wallpapers across Kopar Khairane, Vashi & Kharghar.",
+      "url": "https://siddhivinayakdesigners.in/painting-textures/",
+      "provider": {
+        "@id": "https://siddhivinayakdesigners.in/#organization"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Navi Mumbai"
+      }
+    }
+  ]
+}`;
 const bodyContent = `<!-- Header Banner -->
   <section class="py-5 bg-dark" style="margin-top: 70px;">
     <div class="container py-4 text-center">

@@ -4,7 +4,41 @@ import Layout from '../layouts/Layout.astro';
 const title = "Commercial Office Interior Designers in Navi Mumbai | Siddhivinayak";
 const description = "Modern commercial and corporate office interior design in Navi Mumbai. Ergonomic workstations, conference rooms, reception fit-outs & turnkey execution.";
 const canonical = "https://siddhivinayakdesigners.in/office-spaces/";
-const schema = ``;
+const schema = `{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://siddhivinayakdesigners.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Commercial Office & Home Workspace Interior Design in Navi Mumbai",
+          "item": "https://siddhivinayakdesigners.in/office-spaces/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Commercial Office & Home Workspace Interior Design in Navi Mumbai",
+      "description": "Modern commercial and corporate office interior design in Navi Mumbai. Ergonomic workstations, conference rooms, reception fit-outs & turnkey execution.",
+      "url": "https://siddhivinayakdesigners.in/office-spaces/",
+      "provider": {
+        "@id": "https://siddhivinayakdesigners.in/#organization"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Navi Mumbai"
+      }
+    }
+  ]
+}`;
 const bodyContent = `<!-- Top Gray Header Banner & Category Pills Container (#f3f6f8) -->
 <div class="dc-top-section-bg">
 <div class="container">
@@ -40,6 +74,31 @@ const bodyContent = `<!-- Top Gray Header Banner & Category Pills Container (#f3
 </div>
 <!-- Main Showcase Container -->
 <div class="container py-2">
+<!-- B2B Commercial & Corporate Fit-Out Overview -->
+<div class="p-4 rounded-4 border mb-4" style="background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%); border-color: #bae6fd !important;">
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-8">
+      <span class="badge text-uppercase fw-bold px-3 py-1 mb-2" style="background: #0f172a; color: #ffffff !important; font-size: 0.72rem;">Turnkey Corporate &amp; WFH Solutions</span>
+      <h2 class="h4 font-luxury fw-bold mb-2" style="color: #0f172a !important;">Corporate Office Interior Designers in Vashi, CBD Belapur, Turbhe MIDC &amp; Airoli</h2>
+      <p class="small mb-2" style="color: #334155 !important; line-height: 1.65;">
+        Beyond executive home study suites, Siddhivinayak Designers executes 30-to-45-day turnkey commercial office interiors across <strong>Sector 17 &amp; 30A Vashi</strong>, <strong>Sector 11 &amp; 15 CBD Belapur</strong>, <strong>Plan M / Turbhe MIDC</strong>, and <strong>Rabale / Airoli Mindspace</strong>. Scope covers acoustic 12mm toughened-glass cabins, modular workstations, Polycab FRLS power load distribution, LAN server raceways, HVAC ducting, and bespoke reception desks.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="/cities/interior-designers-navi-mumbai/belapur/" class="btn btn-sm fw-semibold text-decoration-none" style="background: #ffffff; color: #0f172a !important; border: 1px solid #cbd5e1; border-radius: 50px;">CBD Belapur Office Fit-Outs &rarr;</a>
+        <a href="/cities/interior-designers-navi-mumbai/turbhe/" class="btn btn-sm fw-semibold text-decoration-none" style="background: #ffffff; color: #0f172a !important; border: 1px solid #cbd5e1; border-radius: 50px;">Turbhe MIDC Offices &rarr;</a>
+        <a href="/turnkey-contracting/" class="btn btn-sm fw-semibold text-decoration-none" style="background: #ffffff; color: #0f172a !important; border: 1px solid #cbd5e1; border-radius: 50px;">Turnkey Civil Contracting &rarr;</a>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="p-3 bg-white rounded-3 border" style="border-color: #e2e8f0 !important;">
+        <div class="small mb-2" style="color: #334155 !important;"><strong>Commercial Fit-Out Rate:</strong> <span style="color: #127c85 !important; font-weight: 700;">₹1,350 &ndash; ₹2,150 / sq.ft</span></div>
+        <div class="small mb-2" style="color: #334155 !important;"><strong>Handover SLA:</strong> 30&ndash;45 Days (Turnkey)</div>
+        <div class="small mb-3" style="color: #334155 !important;"><strong>Core Systems:</strong> Acoustic Glass, FRLS Copper, Gypsum/Grid Ceiling</div>
+        <button type="button" onclick="window.openConsultationPopup &amp;&amp; window.openConsultationPopup(true)" class="btn btn-sm w-100 fw-bold border-0" style="background: #189ba6; color: #ffffff !important; border-radius: 8px;">Request Commercial BOQ Quote</button>
+      </div>
+    </div>
+  </div>
+</div>
 <!-- Top Categories Grid -->
 
 
