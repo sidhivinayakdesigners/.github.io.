@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/Layout.astro';
+import { ENTITY_SAME_AS } from '../../../../data/brandEntities.js';
 
 const title = "Interior Cost in Kharghar, Navi Mumbai | Siddhivinayak";
 const description = "Complete 2026 interior design cost guide for 1BHK, 2BHK, 3BHK flats & penthouses in Kharghar, Navi Mumbai. Itemized BOQ, per sq. ft.";
@@ -42,11 +43,7 @@ const schema = `{
       "name": "Siddhivinayak Designer Interiors - Interior Designer in Kharghar",
       "telephone": "+918369297174",
       "hasMap": "https://maps.google.com/?cid=12304627607671452370",
-      "sameAs": [
-        "https://maps.google.com/?cid=12304627607671452370",
-        "https://maps.google.com/maps?cid=14973846516803531003",
-        "https://maps.google.com/?cid=6911458856073113523"
-      ],
+      "sameAs": ${JSON.stringify(ENTITY_SAME_AS)},
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Ltd., Ground Floor, Shree Shantiniketan CHS, Shop no - 14, Plot No.8A, opp. Little World Mall, Sector 8",

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/Layout.astro';
+import { ENTITY_SAME_AS } from '../../../../data/brandEntities.js';
 
 const title = "Interior Designer in Kharghar | Siddhivinayak";
 const description = "Looking for an expert interior designer in Kharghar? 100% IS:710 BWP Marine Ply, German CNC factory precision, 45-day handover & locked-BOQ pricing.";
@@ -39,21 +40,7 @@ const schema = `{
       "url": "https://siddhivinayakdesigners.in/cities/interior-designers-navi-mumbai/kharghar/",
       "telephone": "+918369297174",
       "priceRange": "₹₹₹",
-      "sameAs": [
-        "https://maps.google.com/?cid=12304627607671452370",
-        "https://www.houzz.in/pro/siddhesh-machale/siddhivinayak-designers-interiors-navi-mumbai",
-        "https://archello.com/brand/siddhivinayak-designer-interiors",
-        "https://architizer.com/firms/siddhivinayak-designer-interiors-interior-designer-in-navi-mumbai/",
-        "https://www.sulekha.com/siddhivinayak-designers-interiors-kopar-khairane-mumbai-contact-address",
-        "https://in.pinterest.com/siddhivinayakdesigners/",
-        "https://www.linkedin.com/company/siddhivinayak-designers-interiors-interior-designer-in-navi-mumbai/",
-        "https://www.instagram.com/siddhivinayakdesigners/",
-        "https://www.facebook.com/siddhivinayakdesigners",
-        "https://maps.google.com/?cid=6911458856073113523",
-        "https://www.indiamart.com/siddhi-vinayak-construction-kharghar-navi-mumbai/",
-        "https://www.justdial.com/Navi-Mumbai/Siddhivinayak-Designers-Opposite-To-Ev-23-Malibu-West-Kopar-Khairane/022PXX22-XX22-251215141536-J4G5_BZDET",
-        "https://magicpin.in/Navi-Mumbai/Navi-Mumbai/Other/Siddhivinayak-Designers-Interiors-Interior-Designer-In-Navi-Mumbai/store/2cc03a3/"
-      ],
+      "sameAs": ${JSON.stringify(ENTITY_SAME_AS)},
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Ltd., Ground Floor, Shree Shantiniketan CHS, Shop no - 14, Plot No.8A, opp. Little World Mall, Sector 8",

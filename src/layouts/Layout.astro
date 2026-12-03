@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { ENTITY_SAME_AS } from '../data/brandEntities.js';
 
 interface Props {
   title: string;
@@ -23,6 +24,7 @@ const isDev = import.meta.env.DEV;
   <title>{title}</title>
   <meta content={description} name="description" />
   <link href={canonical} rel="canonical" />
+  <meta name="p:domain_verify" content="5935ed97711f017b4d6c4759ccc92d76"/>
   <slot name="head" />
   
   <!-- Resource Hints & Preconnects for Performance -->
@@ -148,26 +150,7 @@ const isDev = import.meta.env.DEV;
           ]
         }
       ],
-      "sameAs": [
-        "https://maps.google.com/?cid=12304627607671452370",
-        "https://maps.google.com/maps?cid=14973846516803531003",
-        "https://maps.google.com/?cid=6911458856073113523",
-        "https://www.indiamart.com/siddhi-vinayak-construction-kharghar-navi-mumbai/",
-        "https://www.justdial.com/Navi-Mumbai/Siddhivinayak-Designers-Opposite-To-Ev-23-Malibu-West-Kopar-Khairane/022PXX22-XX22-251215141536-J4G5_BZDET",
-        "https://www.sulekha.com/siddhivinayak-designers-interiors-kopar-khairane-mumbai-contact-address",
-        "https://www.houzz.in/pro/siddhesh-machale/siddhivinayak-designers-interiors-navi-mumbai",
-        "https://archello.com/brand/siddhivinayak-designer-interiors",
-        "https://architizer.com/firms/siddhivinayak-designer-interiors-interior-designer-in-navi-mumbai/",
-        "https://in.pinterest.com/siddhivinayakdesigners/",
-        "https://www.linkedin.com/company/siddhivinayak-designers-interiors-interior-designer-in-navi-mumbai/",
-        "https://www.instagram.com/siddhivinayakdesigners/",
-        "https://www.facebook.com/siddhivinayakdesigners",
-        "https://www.youtube.com/@siddhivinayakdesigners",
-        "https://www.behance.net/siddheshmachale",
-        "https://medium.com/@siddeshmachale",
-        "https://www.quora.com/profile/Siddhesh-Machale",
-        "https://github.com/sidhivinayakdesigners"
-      ]
+      "sameAs": ENTITY_SAME_AS
     })}></script>
   )}
 

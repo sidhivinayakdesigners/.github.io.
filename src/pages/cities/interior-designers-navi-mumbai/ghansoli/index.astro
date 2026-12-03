@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/Layout.astro';
+import { ENTITY_SAME_AS } from '../../../../data/brandEntities.js';
 
 const title = "Interior Designer in Ghansoli | Siddhivinayak Designers";
 const description = "Looking for the best interior designer in Ghansoli, Navi Mumbai? 100% IS:710 BWP Marine Ply, German CNC precision & locked BOQ.";
@@ -61,19 +62,7 @@ const schema = `{
         "NMMC Building NOC Clearance",
         "3D VR Design Visualization"
       ],
-      "sameAs": [
-        "https://www.houzz.in/pro/siddhesh-machale/siddhivinayak-designers-interiors-navi-mumbai",
-        "https://archello.com/brand/siddhivinayak-designer-interiors",
-        "https://architizer.com/firms/siddhivinayak-designer-interiors-interior-designer-in-navi-mumbai/",
-        "https://in.pinterest.com/siddhivinayakdesigners/",
-        "https://www.linkedin.com/company/siddhivinayak-designers-interiors-interior-designer-in-navi-mumbai/",
-        "https://www.instagram.com/siddhivinayakdesigners/",
-        "https://www.facebook.com/siddhivinayakdesigners",
-        "https://www.youtube.com/@siddhivinayakdesigners",
-        "https://maps.google.com/maps?cid=14973846516803531003",
-        "https://www.indiamart.com/siddhi-vinayak-construction-kharghar-navi-mumbai/",
-        "https://magicpin.in/Navi-Mumbai/Navi-Mumbai/Other/Siddhivinayak-Designers-Interiors-Interior-Designer-In-Navi-Mumbai/store/2cc03a3/"
-      ],
+      "sameAs": ${JSON.stringify(ENTITY_SAME_AS)},
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Shop 02, Om Sai Apartment, Prabhakar Krishanati Patil Marg, Talvali, Vaman",

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import { ENTITY_SAME_AS } from '../../../data/brandEntities.js';
 
 const title = "Interior Designer in Kamothe | 1BHK & 2BHK Turnkey Experts";
 const description = "Budget-transparent interior designer in Kamothe for Sectors 6A–35 & Mansarovar. Moisture-proof IS:710 marine ply kitchens, wardrobes & flat renovations from ₹3.5L.";
@@ -57,21 +58,7 @@ const schema = `{
           "https://maps.google.com/?cid=12304627607671452370",
           "https://maps.google.com/maps?cid=14973846516803531003"
         ],
-        "sameAs": [
-          "https://maps.google.com/?cid=6911458856073113523",
-          "https://maps.google.com/?cid=12304627607671452370",
-          "https://maps.google.com/maps?cid=14973846516803531003",
-          "https://www.indiamart.com/siddhi-vinayak-construction-kharghar-navi-mumbai/",
-          "https://www.justdial.com/Navi-Mumbai/Siddhivinayak-Designers-Opposite-To-Ev-23-Malibu-West-Kopar-Khairane/022PXX22-XX22-251215141536-J4G5_BZDET",
-          "https://www.sulekha.com/siddhivinayak-designers-interiors-kopar-khairane-mumbai-contact-address",
-          "https://www.houzz.in/pro/siddhesh-machale/siddhivinayak-designers-interiors-navi-mumbai",
-          "https://archello.com/brand/siddhivinayak-designer-interiors",
-          "https://architizer.com/firms/siddhivinayak-designer-interiors-interior-designer-in-navi-mumbai/",
-          "https://in.pinterest.com/siddhivinayakdesigners/",
-          "https://www.linkedin.com/company/siddhivinayak-designers-interiors-interior-designer-in-navi-mumbai/",
-          "https://www.instagram.com/siddhivinayakdesigners/",
-          "https://www.facebook.com/siddhivinayakdesigners"
-        ]
+        "sameAs": ${JSON.stringify(ENTITY_SAME_AS)}
       },
       "areaServed": [
         {

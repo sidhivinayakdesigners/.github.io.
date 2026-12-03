@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import { ENTITY_SAME_AS } from '../../../data/brandEntities.js';
 
 const title = "Interior Designers in Navi Mumbai Hub & Nodes | Siddhivinayak";
 const description = "Explore Siddhivinayak Designers across all 14 Navi Mumbai nodes with flat interior cost guides, 3 local studios & 500+ delivered homes.";
@@ -33,26 +34,7 @@ const schema = `{
       "url": "https://siddhivinayakdesigners.in/cities/interior-designers-navi-mumbai/",
       "telephone": "+918369297174",
       "priceRange": "$$$",
-      "sameAs": [
-        "https://maps.google.com/?cid=12304627607671452370",
-        "https://maps.google.com/maps?cid=14973846516803531003",
-        "https://maps.google.com/?cid=6911458856073113523",
-        "https://www.houzz.in/pro/siddhesh-machale/siddhivinayak-designers-interiors-navi-mumbai",
-        "https://archello.com/brand/siddhivinayak-designer-interiors",
-        "https://architizer.com/firms/siddhivinayak-designer-interiors-interior-designer-in-navi-mumbai/",
-        "https://www.sulekha.com/siddhivinayak-designers-interiors-kopar-khairane-mumbai-contact-address",
-        "https://in.pinterest.com/siddhivinayakdesigners/",
-        "https://www.linkedin.com/company/siddhivinayak-designers-interiors-interior-designer-in-navi-mumbai/",
-        "https://www.instagram.com/siddhivinayakdesigners/",
-        "https://www.facebook.com/siddhivinayakdesigners",
-        "https://www.youtube.com/@siddhivinayakdesigners",
-        "https://www.indiamart.com/siddhi-vinayak-construction-kharghar-navi-mumbai/",
-        "https://www.justdial.com/Navi-Mumbai/Siddhivinayak-Designers-Opposite-To-Ev-23-Malibu-West-Kopar-Khairane/022PXX22-XX22-251215141536-J4G5_BZDET",
-        "https://www.behance.net/siddheshmachale",
-        "https://medium.com/@siddeshmachale",
-        "https://www.quora.com/profile/Siddhesh-Machale",
-        "https://github.com/sidhivinayakdesigners"
-      ],
+      "sameAs": ${JSON.stringify(ENTITY_SAME_AS)},
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Shree Laxmi CHS, A 301, Sector 23, Kopar Khairane",

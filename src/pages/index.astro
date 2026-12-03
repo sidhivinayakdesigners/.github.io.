@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { ENTITY_SAME_AS } from '../data/brandEntities.js';
 
 const title = "Interior Designer Navi Mumbai | Siddhivinayak Designers";
 const description = "Trusted interior designer in Navi Mumbai since 1999. 500+ homes delivered with IS:710 BWP marine ply, transparent BOQ & 10-yr warranty. Free 3D quote!";
@@ -30,26 +31,7 @@ const schema = `{
             "mr"
           ]
         },
-        "sameAs": [
-          "https://maps.google.com/?cid=12304627607671452370",
-          "https://maps.google.com/maps?cid=14973846516803531003",
-          "https://maps.google.com/?cid=6911458856073113523",
-          "https://www.houzz.in/pro/siddhesh-machale/siddhivinayak-designers-interiors-navi-mumbai",
-          "https://archello.com/brand/siddhivinayak-designer-interiors",
-          "https://architizer.com/firms/siddhivinayak-designer-interiors-interior-designer-in-navi-mumbai/",
-          "https://www.sulekha.com/siddhivinayak-designers-interiors-kopar-khairane-mumbai-contact-address",
-          "https://in.pinterest.com/siddhivinayakdesigners/",
-          "https://www.linkedin.com/company/siddhivinayak-designers-interiors-interior-designer-in-navi-mumbai/",
-          "https://www.instagram.com/siddhivinayakdesigners/",
-          "https://www.facebook.com/siddhivinayakdesigners",
-          "https://www.youtube.com/@siddhivinayakdesigners",
-          "https://www.indiamart.com/siddhi-vinayak-construction-kharghar-navi-mumbai/",
-          "https://www.justdial.com/Navi-Mumbai/Siddhivinayak-Designers-Opposite-To-Ev-23-Malibu-West-Kopar-Khairane/022PXX22-XX22-251215141536-J4G5_BZDET",
-          "https://www.behance.net/siddheshmachale",
-          "https://medium.com/@siddeshmachale",
-          "https://www.quora.com/profile/Siddhesh-Machale",
-          "https://github.com/sidhivinayakdesigners"
-        ]
+        "sameAs": ${JSON.stringify(ENTITY_SAME_AS)}
       },
       {
         "@type": ["LocalBusiness", "HomeAndConstructionBusiness", "ProfessionalService"],
@@ -90,22 +72,7 @@ const schema = `{
           "opens": "09:00",
           "closes": "21:00"
         },
-        "sameAs": [
-          "https://maps.google.com/?cid=12304627607671452370",
-          "https://maps.google.com/maps?cid=14973846516803531003",
-          "https://maps.google.com/?cid=6911458856073113523",
-          "https://www.houzz.in/pro/siddhesh-machale/siddhivinayak-designers-interiors-navi-mumbai",
-          "https://archello.com/brand/siddhivinayak-designer-interiors",
-          "https://architizer.com/firms/siddhivinayak-designer-interiors-interior-designer-in-navi-mumbai/",
-          "https://www.sulekha.com/siddhivinayak-designers-interiors-kopar-khairane-mumbai-contact-address",
-          "https://in.pinterest.com/siddhivinayakdesigners/",
-          "https://www.linkedin.com/company/siddhivinayak-designers-interiors-interior-designer-in-navi-mumbai/",
-          "https://www.instagram.com/siddhivinayakdesigners/",
-          "https://www.facebook.com/siddhivinayakdesigners",
-          "https://www.youtube.com/@siddhivinayakdesigners",
-          "https://www.indiamart.com/siddhi-vinayak-construction-kharghar-navi-mumbai/",
-          "https://www.justdial.com/Navi-Mumbai/Siddhivinayak-Designers-Opposite-To-Ev-23-Malibu-West-Kopar-Khairane/022PXX22-XX22-251215141536-J4G5_BZDET"
-        ],
+        "sameAs": ${JSON.stringify(ENTITY_SAME_AS)},
         "areaServed": [
           {
             "@type": "AdministrativeArea",
