@@ -122,7 +122,7 @@ const bodyContent = `<!-- Header Banner -->
 </div>
 <div class="col-md-6 mb-3">
 <label for="contactPhone">Phone Number</label>
-<input class="form-control" id="contactPhone" name="phone" placeholder="Enter mobile number" required="" type="tel"/>
+<input class="form-control" id="contactPhone" name="phone" placeholder="Enter 10-digit mobile number" pattern="[6-9][0-9]{9}" inputmode="numeric" autocomplete="tel" required="" type="tel"/>
 </div>
 </div>
 <div class="row">
@@ -141,6 +141,7 @@ const bodyContent = `<!-- Header Banner -->
 <option value="Nerul">Nerul</option>
 <option value="Kharghar">Kharghar</option>
 <option value="Panvel">Panvel</option>
+<option value="New Panvel">New Panvel</option>
 <option value="Other">Other Navi Mumbai</option>
 </select>
 </div>

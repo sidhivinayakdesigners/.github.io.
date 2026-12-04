@@ -1,0 +1,526 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const title = "Interior Designer in New Panvel | CIDCO Flats & Turnkey Homes";
+const description = "Interior designer in New Panvel East & West (PIN 410206), Khanda Colony, Takka & Sukapur. CIDCO flat civil renovation, modular kitchens, wardrobes & BOQ.";
+const canonical = "https://siddhivinayakdesigners.in/cities/interior-designers-navi-mumbai/new-panvel/";
+const schema = `{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://siddhivinayakdesigners.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Navi Mumbai Interior Designer", "item": "https://siddhivinayakdesigners.in/cities/interior-designers-navi-mumbai/" },
+        { "@type": "ListItem", "position": 3, "name": "New Panvel Interiors", "item": "https://siddhivinayakdesigners.in/cities/interior-designers-navi-mumbai/new-panvel/" }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Interior Designer in New Panvel — CIDCO Flat Renovation & Modular Turnkey",
+      "serviceType": "Residential Interior Design, Civil Renovation & Modular Carpentry",
+      "url": "https://siddhivinayakdesigners.in/cities/interior-designers-navi-mumbai/new-panvel/",
+      "provider": {
+        "@id": "https://siddhivinayakdesigners.in/cities/interior-designers-navi-mumbai/kharghar/#localbusiness"
+      },
+      "areaServed": [
+        { "@type": "Place", "name": "New Panvel East, Navi Mumbai 410206" },
+        { "@type": "Place", "name": "New Panvel West, Navi Mumbai 410206" },
+        { "@type": "Place", "name": "Khanda Colony, New Panvel 410206" },
+        { "@type": "Place", "name": "Takka, Panvel 410206" },
+        { "@type": "Place", "name": "Sukapur, Panvel 410206" }
+      ],
+      "description": "Custom 1BHK, 2BHK, and 3BHK flat renovations, GI-to-CPVC plumbing, bathroom waterproofing, modular kitchens, sliding wardrobes, false ceilings, and wall panelling in New Panvel (PIN 410206), served from our Kharghar Sector 8 Experience Centre."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which localities and CIDCO nodes in New Panvel do you cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our measurement engineers and contracting teams serve residential and commercial plots across New Panvel East (Panvel Terminus, Uran Road & college belt sectors), New Panvel West (creek-side & Khandeshwar station side sectors), Khanda Colony (including Sector 16 & 17 corridors), Takka, and Sukapur under Panvel Municipal Corporation (PIN 410206)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you handle full civil renovation for older CIDCO cooperative society flats in New Panvel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Alongside modular carpentry, we execute full civil upgrades suited for older New Panvel CHS apartments and row houses: concealed GI-to-CPVC plumbing replacement, sunken bathroom slab waterproofing, anti-skid floor tiling, wall plaster/damp treatment, and concealed fire-retardant copper electrical rewiring with MCB upgrades."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between woodwork-only rates and full turnkey interior budgets in New Panvel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On our official pricing page, carpet-area package baselines start at ₹950/sq.ft (Standard MR ply), ₹1,600/sq.ft (Premium BWR marine ply), and ₹2,800/sq.ft (Luxury IS:710 BWP marine ply). For a typical 2BHK New Panvel apartment, modular woodwork-only scopes (kitchen, 2 wardrobes, TV console) generally start around ₹3.2 Lakhs to ₹4.8 Lakhs, whereas full turnkey civil + modular renovations (including ceilings, painting, plumbing, waterproofing & tiling) typically range from ₹5.5 Lakhs to ₹8.5 Lakhs+ based on site inspection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is a New Panvel project different from peripheral Panvel mega-townships?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Peripheral townships along Palaspe Phata, Bhadav, or Shedung typically require bare-shell fitouts inside newly handed-over towers. In contrast, New Panvel East & West feature a mix of established CIDCO cooperative societies, low/mid-rise CHS blocks, plot builder floors, and independent row houses where plumbing modernization, bathroom waterproofing, overhead loft storage, and utility-balcony kitchen extensions are critical priorities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which plywood grades do you use in New Panvel kitchens and dampness-prone walls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "While Standard packages use Commercial MR-grade plywood for dry indoor furniture, for New Panvel kitchens, under-sink bases, bathroom vanities, and moisture-exposed exterior walls we strictly recommend upgrading to BWR waterproof ply (Premium tier) or IS:710 Grade BWP Marine Plywood (Luxury tier) paired with SS 304 hardware and Hettich or Hafele channels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you assist with CHS / Panvel Municipal Corporation (PMC) society renovation clearances?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We provide 2D electrical and plumbing layout drawings for society managing committee sign-off, follow quiet-hour drilling windows, line staircase/lift lobbies during material movement, and schedule authorized daily debris disposal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a New Panvel 2BHK renovation or modular interior take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modular-only carpentry installations typically take 40 to 45 working days after 3D design sign-off and society permission. Full CIDCO civil renovations involving demolition, plumbing re-piping, bathroom waterproofing, ponding test curing, and tiling take 50 to 65 working days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is your nearest physical experience centre near New Panvel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our nearest walk-in studio is our Kharghar Experience Centre & Shop at Ltd., Ground Floor, Shree Shantiniketan CHS, Shop no - 14, Plot No.8A, opp. Little World Mall, Sector 8, Kharghar, Navi Mumbai 410210 (open daily 9:00 AM to 9:00 PM — approx. 15 minutes from New Panvel via the Sion-Panvel Highway), alongside our Kopar Khairane HQ and Ghansoli store."
+          }
+        }
+      ]
+    }
+  ]
+}`;
+const bodyContent = `<style>
+    .hero-banner-section {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding-top: 75px !important;
+      background-color: #0f172a;
+    }
+    .hero-video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,0.52) 0%, rgba(15,23,42,0.74) 100%);
+      z-index: 1;
+    }
+    .btn-cta-consult {
+      background-color: #189ba6 !important;
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 15px rgba(24,155,166,0.35);
+    }
+    .node-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .node-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(24,155,166,0.12);
+      border-color: rgba(24,155,166,0.45) !important;
+    }
+    @media (max-width: 991px) {
+      .hero-banner-section {
+        height: calc(100vh - var(--nav-height, 56px)) !important;
+        height: calc(100svh - var(--nav-height, 56px)) !important;
+        min-height: calc(100vh - var(--nav-height, 56px)) !important;
+        min-height: calc(100svh - var(--nav-height, 56px)) !important;
+      }
+    }
+    #npCivilSection, #npSectorGrid, #npGuide, #npReviews, #npFaq {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 600px;
+    }
+  </style>
+
+  <!-- Hero Section with Instant WebP LCP Backdrop + Deferred Video Hydration -->
+  <section class="position-relative hero-banner-section overflow-hidden">
+    <img src="/assets/images/hero_bg.webp" alt="Modern home interior showcase" width="1024" height="768" fetchpriority="high" decoding="sync" class="hero-video-bg" style="z-index: 0;" />
+    <video id="newPanvelHeroVideo" muted loop playsinline preload="none" poster="/assets/images/hero_bg.webp" aria-hidden="true" tabindex="-1" class="hero-video-bg" style="opacity: 0; transition: opacity 0.4s ease;">
+      <source data-src="/assets/videos/interior-designers-navi-mumbai-siddhivinayak-designers.webm" type="video/webm" />
+      <source data-src="/assets/videos/interior-designers-navi-mumbai-siddhivinayak-designers.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-scrim"></div>
+    <div class="container text-center py-4 position-relative" style="z-index: 2;">
+      <div class="mx-auto px-3 py-4" style="max-width: 840px;">
+        <span class="badge text-wrap px-3 py-2 text-uppercase fw-bold mb-3" style="background: rgba(24,155,166,0.94); color: #ffffff !important; letter-spacing: 0.6px; white-space: normal; max-width: 100%; line-height: 1.45; font-size: clamp(0.68rem, 2.6vw, 0.78rem);">New Panvel East &amp; West • Khanda Colony • Takka • Sukapur (410206)</span>
+        <h1 class="fw-bold text-white mb-3" style="font-size: clamp(1.75rem, 3.6vw, 2.5rem); color: #ffffff !important;">Interior Designer in New Panvel for CIDCO Flats &amp; Modern Homes</h1>
+        <p class="mb-4" style="font-size: 1rem; color: #f1f5f9 !important;">Turnkey flat interiors, CIDCO CHS civil &amp; plumbing modernization, BWR/BWP marine ply modular kitchens, sliding wardrobes &amp; false ceilings with locked itemized BOQ billing.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <button type="button" class="btn btn-cta-consult px-4 py-2 rounded-pill border-0" data-cta-name="hero_consult_new_panvel" data-cta-location="new_panvel_hero" onclick="window.openConsultationPopup && window.openConsultationPopup(true)">
+            Book Free New Panvel Site Visit
+          </button>
+          <a href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I%20need%20an%20interior%20design%20BOQ%20quote%20for%20my%20flat%20in%20New%20Panvel" target="_blank" rel="noopener" class="btn px-4 py-2 rounded-pill fw-bold text-white" style="background: #25D366; border: none;" data-cta-name="hero_whatsapp_new_panvel" data-cta-location="new_panvel_hero">
+            <i class="fab fa-whatsapp me-1"></i> WhatsApp Instant Quote
+          </a>
+        </div>
+        <div class="mt-3">
+          <a href="/cities/interior-designers-navi-mumbai/panvel/" class="small text-white text-decoration-underline" style="color: #e2e8f0 !important;">Looking for Palaspe Phata, Bhadav or Shedung mega-townships? Visit our Panvel Hub &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified New Panvel Locality Coverage -->
+  <section class="py-5 bg-white border-bottom" id="npSectorGrid">
+    <div class="container py-3">
+      <div class="text-center mb-5">
+        <span class="badge px-3 py-2 text-uppercase fw-bold mb-2" style="background: rgba(24,155,166,0.1); color: #189ba6;">Verified New Panvel Locality Coverage</span>
+        <h2 class="font-luxury h2 text-dark fw-bold mb-2">New Panvel East, New Panvel West, Khanda Colony, Takka &amp; Sukapur</h2>
+        <p class="text-secondary mx-auto mb-0" style="max-width: 780px;">Under Panvel Municipal Corporation (PIN 410206), measured on-site and served from our Kharghar Sector 8 Experience Centre (~15 mins drive via Sion-Panvel Highway).</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="node-card p-4 rounded-4 border bg-light h-100">
+            <h3 class="h6 fw-bold text-dark mb-2"><i class="fas fa-train text-teal me-2" style="color: #189ba6;"></i> New Panvel East Sectors</h3>
+            <p class="small text-secondary mb-0">CIDCO-planned residential &amp; commercial plots, row houses, and cooperative societies near Panvel Terminus, Uran Road, and Expressway access corridors.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="node-card p-4 rounded-4 border bg-light h-100">
+            <h3 class="h6 fw-bold text-dark mb-2"><i class="fas fa-building text-teal me-2" style="color: #189ba6;"></i> New Panvel West Sectors</h3>
+            <p class="small text-secondary mb-0">Sector-planned 1BHK, 2BHK, and 3BHK apartments extending toward Khandeshwar station &amp; Panvel Creek requiring monsoon-resilient cabinetry.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="node-card p-4 rounded-4 border bg-light h-100">
+            <h3 class="h6 fw-bold text-dark mb-2"><i class="fas fa-home text-teal me-2" style="color: #189ba6;"></i> Khanda Colony</h3>
+            <p class="small text-secondary mb-0">Integrated CIDCO residential node adjoining New Panvel West &amp; Sector 16/17 civic landmarks: plumbing upgrades, bathroom waterproofing, lofts &amp; kitchens.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="node-card p-4 rounded-4 border bg-light h-100">
+            <h3 class="h6 fw-bold text-dark mb-2"><i class="fas fa-road text-teal me-2" style="color: #189ba6;"></i> Takka &amp; Sukapur</h3>
+            <p class="small text-secondary mb-0">Independent builder-floor homes and growing society apartments along Old Mumbai-Pune Highway (NH-48) and Matheran Road corridors.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Representative New Panvel Renovation & Modular Showcases -->
+  <section class="py-5 bg-light border-bottom" id="npCivilSection">
+    <div class="container py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="badge px-3 py-2 text-uppercase fw-bold mb-2" style="background: #e8f5e9; color: #2e7d32;">CIDCO Society &amp; Modern Flat Solutions</span>
+          <h2 class="font-luxury h2 text-dark fw-bold mb-1">Representative New Panvel Design &amp; Renovation Concepts</h2>
+          <p class="small text-secondary mb-0">Representative architectural concepts aligned with New Panvel 1BHK, 2BHK, 3BHK, and row-house floor plans (real Navi Mumbai handover photos are linked in our main Gallery).</p>
+        </div>
+        <a href="/gallery/2bhk-flat-renovation-in-new-panvel/" class="btn btn-sm fw-bold px-3 py-2 text-white rounded-pill" style="background: #189ba6;">View 2BHK Renovation Concept &rarr;</a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 border rounded-4 overflow-hidden shadow-sm bg-white">
+            <img src="/assets/images/modular-kitchen/aqua-dream-l-shaped-modular-kitchen.webp" alt="Representative BWR/BWP Marine Ply L-Shape Modular Kitchen Concept for New Panvel" class="w-100" width="940" height="564" loading="lazy" decoding="async" style="height: 210px; object-fit: cover;" />
+            <div class="p-4">
+              <span class="badge mb-2" style="background: rgba(24,155,166,0.12); color: #189ba6;">Modular Kitchen &amp; Dry Balcony</span>
+              <h3 class="h6 fw-bold text-dark">Parallel &amp; L-Shape Kitchens</h3>
+              <p class="small text-secondary mb-3">Granite/quartz counters, BWR or IS:710 BWP Marine Ply near sinks, SS 304 baskets, magic corners &amp; tall microwave/pantry towers.</p>
+              <a href="/modular-kitchens/" class="small fw-bold text-decoration-none" style="color: #189ba6;">Browse Kitchen Catalog &rarr;</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border rounded-4 overflow-hidden shadow-sm bg-white">
+            <img src="/assets/images/wardrobe/wardrobe-with-attached-study-cum-dressing-unit.webp" alt="Representative Space-Saving Wardrobe with Study and Loft for New Panvel" class="w-100" width="940" height="564" loading="lazy" decoding="async" style="height: 210px; object-fit: cover;" />
+            <div class="p-4">
+              <span class="badge mb-2" style="background: rgba(24,155,166,0.12); color: #189ba6;">Wardrobes &amp; Lofts</span>
+              <h3 class="h6 fw-bold text-dark">Floor-to-Ceiling Wardrobes &amp; Hydraulic Beds</h3>
+              <p class="small text-secondary mb-3">Sliding or hinged wardrobes with overhead lofts, dresser-cum-study niches, and box hydraulic storage for compact CHS bedrooms.</p>
+              <a href="/bedroom-wardrobes/" class="small fw-bold text-decoration-none" style="color: #189ba6;">Explore Wardrobes &rarr;</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border rounded-4 overflow-hidden shadow-sm bg-white">
+            <img src="/assets/images/living-room/arched-partition-modern-living-room-design-tv-unit.webp" alt="Representative Living Room Wall Panelling & False Ceiling Concept for New Panvel" class="w-100" width="940" height="564" loading="lazy" decoding="async" style="height: 210px; object-fit: cover;" />
+            <div class="p-4">
+              <span class="badge mb-2" style="background: rgba(24,155,166,0.12); color: #189ba6;">Civil, Ceiling &amp; Wall Panelling</span>
+              <h3 class="h6 fw-bold text-dark">Gypsum Ceilings, Wall Panelling &amp; Turnkey Overhaul</h3>
+              <p class="small text-secondary mb-3">CPVC plumbing retrofits, multi-coat bathroom waterproofing, 12.5mm Saint-Gobain Gyproc ceilings with profile LEDs &amp; fluted TV consoles.</p>
+              <a href="/false-ceiling/" class="small fw-bold text-decoration-none" style="color: #189ba6;">See Ceiling &amp; Lighting Specs &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clear Pricing Separation: Woodwork-Only vs Turnkey Civil + Modular Execution -->
+  <section class="py-5 bg-white border-bottom" id="npGuide">
+    <div class="container py-3">
+      <h2 class="h3 font-luxury text-dark fw-bold mb-3">Woodwork-Only vs Complete Turnkey Civil &amp; Interior Pricing in New Panvel</h2>
+      <p class="text-secondary mb-4">Unlike bare-shell highway towers, older CIDCO society flats in New Panvel East, West, and Khanda Colony often need plumbing/waterproofing repairs alongside cabinetry. We separate woodwork and civil line items transparently so you only pay for what your flat requires.</p>
+
+      <div class="table-responsive rounded-4 border shadow-sm mb-4">
+        <table class="table table-bordered mb-0 align-middle">
+          <thead style="background: #0f172a; color: #ffffff;">
+            <tr>
+              <th class="py-3 px-4 text-white">Scope Parameter</th>
+              <th class="py-3 px-4 text-white" style="background: #134e4a;">Older CIDCO CHS Full Turnkey Renovation</th>
+              <th class="py-3 px-4 text-white">New Flat Woodwork-Only / Modular Upgrade</th>
+            </tr>
+          </thead>
+          <tbody class="small">
+            <tr>
+              <td class="py-3 px-4 fw-bold text-dark">Civil, Plumbing &amp; Waterproofing</td>
+              <td class="py-3 px-4" style="background: #f0fdfa;">Stripping old GI pipes, Ashirvad/Astral CPVC re-routing, polymer-cement sunk waterproofing &amp; vitrified re-tiling.</td>
+              <td class="py-3 px-4 text-secondary">Not included (existing developer/flat plumbing &amp; floor tiling retained; minor sink/chimney utility hookups only).</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 fw-bold text-dark">Electrical, Ceiling &amp; Painting</td>
+              <td class="py-3 px-4" style="background: #f0fdfa;">Full fire-retardant copper rewiring, AC/appliance MCB upgrade, Saint-Gobain Gyproc false ceiling &amp; full flat repainting.</td>
+              <td class="py-3 px-4 text-secondary">Optional add-on or excluded if ceilings/walls are already finished.</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 fw-bold text-dark">Official Material Tiers (<a href="/pricing/" style="color: #189ba6; text-decoration: underline;">Pricing Guide</a>)</td>
+              <td class="py-3 px-4" style="background: #f0fdfa;"><strong>Standard ₹950 / Premium ₹1,600 / Luxury ₹2,800 sq.ft</strong> baseline; BWR / IS:710 BWP ply strongly advised near kitchens &amp; external damp walls.</td>
+              <td class="py-3 px-4 text-secondary">Same three material specifications (Commercial MR Standard, BWR Marine Premium, IS:710 BWP Luxury) priced by exact sq.ft elevation in BOQ.</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 fw-bold text-dark">Indicative 2BHK Budget &amp; Timeline</td>
+              <td class="py-3 px-4" style="background: #f0fdfa;"><strong>₹5.5 L – ₹8.5 Lakhs+</strong> &bull; 50–65 working days (incl. demolition, curing &amp; woodwork).</td>
+              <td class="py-3 px-4 text-secondary"><strong>₹3.2 L – ₹4.8 Lakhs+</strong> (woodwork only) &bull; 40–45 working days post 3D sign-off &amp; NOC.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Measurement Basis, Inclusions & Exclusions -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="p-3 rounded-3 border bg-light h-100 small">
+            <h3 class="h6 fw-bold text-dark mb-2"><i class="fas fa-ruler-combined text-teal me-2" style="color: #189ba6;"></i> Measurement Basis</h3>
+            <p class="text-secondary mb-0">Per-sq.ft tier rates (<strong>₹950</strong>, <strong>₹1,600</strong>, <strong>₹2,800</strong>) serve as carpet-area planning baselines in our calculator. Final contracts bill exact modular elevation sq.ft and civil area measured by laser on site.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 rounded-3 border bg-light h-100 small">
+            <h3 class="h6 fw-bold text-dark mb-2"><i class="fas fa-check-double text-teal me-2" style="color: #189ba6;"></i> Included in Turnkey BOQ</h3>
+            <p class="text-secondary mb-0">2D/3D layout drawings, factory/in-house carpentry, transport, installation, specified hinges/channels, Gyproc ceiling framing &amp; putty-primer-paint coats where contracted.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 rounded-3 border bg-light h-100 small">
+            <h3 class="h6 fw-bold text-dark mb-2"><i class="fas fa-exclamation-circle text-teal me-2" style="color: #189ba6;"></i> Standard Exclusions</h3>
+            <p class="text-secondary mb-0">Kitchen appliances (hob, chimney, built-in oven), loose furniture (sofas, mattresses, dining chairs), chandeliers, bathroom CP/sanitaryware fixtures, and society refundable deposits unless explicitly added to BOQ.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contextual Navi Mumbai Service Connections -->
+      <div class="p-4 rounded-4 border bg-light d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h3 class="h5 fw-bold text-dark mb-1">Explore Room Catalogues &amp; Related Panvel Guides</h3>
+          <p class="small text-secondary mb-0">Plan every space cleanly before finalizing your itemized New Panvel BOQ.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2 small">
+          <a href="/complete-home-interior/" class="btn btn-sm btn-outline-dark rounded-pill">Full Home Interiors</a>
+          <a href="/living-room/" class="btn btn-sm btn-outline-dark rounded-pill">Living Room &amp; TV Walls</a>
+          <a href="/pricing/" class="btn btn-sm btn-outline-dark rounded-pill">Pricing &amp; Packages</a>
+          <a href="/blog/panvel-2bhk-3bhk-interior-cost-breakdown-2026/" class="btn btn-sm btn-outline-dark rounded-pill">Panvel 2026 Cost Guide</a>
+          <a href="/cities/interior-designers-navi-mumbai/panvel/" class="btn btn-sm fw-bold text-white rounded-pill" style="background: #189ba6;">Panvel Mega-Townships Hub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Navi Mumbai Google Reviews (Honest City Attribution) -->
+  <section class="py-5 bg-light border-bottom" id="npReviews">
+    <div class="container py-3">
+      <div class="text-center mb-4">
+        <span class="badge px-3 py-2 text-uppercase fw-bold mb-2" style="background: rgba(24,155,166,0.1); color: #189ba6;">Verified Google Client Feedback</span>
+        <h2 class="font-luxury text-dark h2 fw-bold mb-2">Verified Navi Mumbai Homeowner Reviews</h2>
+        <p class="small text-secondary mx-auto mb-0" style="max-width: 720px;">Authentic verbatim reviews from our Google Business Profile attributed truthfully to each customer's actual location—we never relabel Navi Mumbai reviews as New Panvel reviews.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="p-4 rounded-4 bg-white border h-100 d-flex flex-column justify-content-between shadow-sm">
+            <div>
+              <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="small text-secondary mb-3" style="font-style: italic;">"Excellent interior design work! The design is modern, creative, and well-planned with great attention to detail. The space is utilized efficiently, and the overall look is both elegant and functional."</p>
+            </div>
+            <div class="border-top pt-3 small"><strong>Ayush Sabale</strong> &bull; <span class="text-muted">Verified Google Review (Navi Mumbai)</span></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 rounded-4 bg-white border h-100 d-flex flex-column justify-content-between shadow-sm">
+            <div>
+              <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="small text-secondary mb-3" style="font-style: italic;">"Best interior designer in Koparkhairne with a lower cost. Highly professional execution team."</p>
+            </div>
+            <div class="border-top pt-3 small"><strong>Parth Sabale</strong> &bull; <span class="text-muted">Verified Google Review (Kopar Khairane)</span></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 rounded-4 bg-white border h-100 d-flex flex-column justify-content-between shadow-sm" style="border-style: dashed !important; border-color: #189ba6 !important;">
+            <div>
+              <span class="badge mb-2" style="background: rgba(24,155,166,0.12); color: #189ba6;">New Panvel Reviews</span>
+              <h3 class="h6 fw-bold text-dark mb-2">New Panvel Project Feedback</h3>
+              <p class="small text-secondary mb-3">Completed a flat renovation or modular project in New Panvel? Genuine homeowner feedback is published on Google Maps upon flat handover.</p>
+            </div>
+            <div class="border-top pt-3 d-flex flex-wrap gap-2">
+              <a href="https://maps.google.com/?cid=12304627607671452370" target="_blank" rel="noopener" class="btn btn-sm fw-bold text-white px-3" style="background: #189ba6; border-radius: 50px;"><i class="fab fa-google me-1"></i> Kharghar Google Profile</a>
+              <a href="https://maps.google.com/?cid=6911458856073113523" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark px-3" style="border-radius: 50px;">HQ Profile</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nearest Studio Map: Genuine Kharghar Sector 8 Experience Centre -->
+  <section class="py-5 bg-dark text-white border-bottom border-secondary">
+    <div class="container py-3 text-center">
+      <span class="section-subtitle text-gold fw-bold">Nearest Walk-In Studio Serving New Panvel</span>
+      <h2 class="font-luxury text-white h2 mb-2">Kharghar Experience Centre &amp; Shop — Sector 8 (Daily 9:00 AM – 9:00 PM)</h2>
+      <p class="small text-muted mx-auto mb-4" style="max-width: 740px;">
+        <strong>Address:</strong> Ltd., Ground Floor, Shree Shantiniketan CHS, Shop no - 14, Plot No.8A, opp. Little World Mall, Sector 8, Kharghar, Navi Mumbai, Maharashtra 410210 (~15 mins from New Panvel via Sion-Panvel Highway).<br />
+        <em>Note: Siddhivinayak Designers serves New Panvel through on-site visits dispatched from our Kharghar Experience Centre, Kopar Khairane HQ, and Ghansoli store — we do not claim a physical branch inside New Panvel.</em>
+      </p>
+      <div class="mx-auto mb-4" style="max-width: 800px; border: 1.5px solid #cbd5e1; border-radius: 8px; overflow: hidden;">
+        <iframe title="Siddhivinayak Designer Interiors - Kharghar Sector 8 Experience Centre serving New Panvel" src="https://maps.google.com/maps?q=Shree+Shantiniketan+CHS+Shop+14+Sector+8+Kharghar+Navi+Mumbai+410210&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="https://maps.google.com/?cid=12304627607671452370" target="_blank" rel="noopener" class="btn btn-sm btn-primary rounded-pill px-4 fw-bold" style="background: #189ba6; border-color: #189ba6;"><i class="fas fa-directions me-1"></i> Directions to Kharghar Studio</a>
+        <a href="tel:+918369297174" class="btn btn-sm btn-outline-light rounded-pill px-4" data-cta-name="map_call_new_panvel" data-cta-location="new_panvel_map"><i class="fas fa-phone-alt me-1"></i> Call +91 83692 97174</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unique New Panvel FAQs (Matching FAQPage JSON-LD 100%) -->
+  <section class="py-5 bg-white border-bottom" id="npFaq">
+    <div class="container py-3">
+      <div class="text-center mb-4">
+        <span class="badge px-3 py-2 text-uppercase fw-bold mb-2" style="background: rgba(24,155,166,0.1); color: #189ba6;">New Panvel Homeowner FAQs</span>
+        <h2 class="font-luxury text-dark h2">Frequently Asked Questions for New Panvel Projects</h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="accordion bg-light border rounded-4 p-3 shadow-sm" id="newPanvelFaqAccordion">
+            <div class="accordion-item border-0 border-bottom bg-transparent py-2">
+              <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent text-dark fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#npf1">Which localities and CIDCO nodes in New Panvel do you cover?</button></h3>
+              <div id="npf1" class="accordion-collapse collapse" data-bs-parent="#newPanvelFaqAccordion"><div class="accordion-body small text-secondary">Our measurement engineers and contracting teams serve residential and commercial plots across New Panvel East (Panvel Terminus, Uran Road &amp; college belt sectors), New Panvel West (creek-side &amp; Khandeshwar station side sectors), Khanda Colony (including Sector 16 &amp; 17 corridors), Takka, and Sukapur under Panvel Municipal Corporation (PIN 410206).</div></div>
+            </div>
+            <div class="accordion-item border-0 border-bottom bg-transparent py-2">
+              <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent text-dark fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#npf2">Do you handle full civil renovation for older CIDCO cooperative society flats in New Panvel?</button></h3>
+              <div id="npf2" class="accordion-collapse collapse" data-bs-parent="#newPanvelFaqAccordion"><div class="accordion-body small text-secondary">Yes. Alongside modular carpentry, we execute full civil upgrades suited for older New Panvel CHS apartments and row houses: concealed GI-to-CPVC plumbing replacement, sunken bathroom slab waterproofing, anti-skid floor tiling, wall plaster/damp treatment, and concealed fire-retardant copper electrical rewiring with MCB upgrades.</div></div>
+            </div>
+            <div class="accordion-item border-0 border-bottom bg-transparent py-2">
+              <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent text-dark fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#npf3">What is the difference between woodwork-only rates and full turnkey interior budgets in New Panvel?</button></h3>
+              <div id="npf3" class="accordion-collapse collapse" data-bs-parent="#newPanvelFaqAccordion"><div class="accordion-body small text-secondary">On our official pricing page, carpet-area package baselines start at ₹950/sq.ft (Standard MR ply), ₹1,600/sq.ft (Premium BWR marine ply), and ₹2,800/sq.ft (Luxury IS:710 BWP marine ply). For a typical 2BHK New Panvel apartment, modular woodwork-only scopes generally start around ₹3.2 Lakhs to ₹4.8 Lakhs, whereas full turnkey civil + modular renovations typically range from ₹5.5 Lakhs to ₹8.5 Lakhs+ based on site inspection.</div></div>
+            </div>
+            <div class="accordion-item border-0 border-bottom bg-transparent py-2">
+              <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent text-dark fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#npf4">How is a New Panvel project different from peripheral Panvel mega-townships?</button></h3>
+              <div id="npf4" class="accordion-collapse collapse" data-bs-parent="#newPanvelFaqAccordion"><div class="accordion-body small text-secondary">Peripheral townships along Palaspe Phata, Bhadav, or Shedung typically require bare-shell fitouts inside newly handed-over towers. In contrast, New Panvel East &amp; West feature a mix of established CIDCO cooperative societies, low/mid-rise CHS blocks, plot builder floors, and independent row houses where plumbing modernization, bathroom waterproofing, overhead loft storage, and utility-balcony kitchen extensions are critical priorities.</div></div>
+            </div>
+            <div class="accordion-item border-0 border-bottom bg-transparent py-2">
+              <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent text-dark fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#npf5">Which plywood grades do you use in New Panvel kitchens and dampness-prone walls?</button></h3>
+              <div id="npf5" class="accordion-collapse collapse" data-bs-parent="#newPanvelFaqAccordion"><div class="accordion-body small text-secondary">While Standard packages use Commercial MR-grade plywood for dry indoor furniture, for New Panvel kitchens, under-sink bases, bathroom vanities, and moisture-exposed exterior walls we strictly recommend upgrading to BWR waterproof ply (Premium tier) or IS:710 Grade BWP Marine Plywood (Luxury tier) paired with SS 304 hardware and Hettich or Hafele channels.</div></div>
+            </div>
+            <div class="accordion-item border-0 border-bottom bg-transparent py-2">
+              <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent text-dark fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#npf6">Do you assist with CHS / Panvel Municipal Corporation (PMC) society renovation clearances?</button></h3>
+              <div id="npf6" class="accordion-collapse collapse" data-bs-parent="#newPanvelFaqAccordion"><div class="accordion-body small text-secondary">Yes. We provide 2D electrical and plumbing layout drawings for society managing committee sign-off, follow quiet-hour drilling windows, line staircase/lift lobbies during material movement, and schedule authorized daily debris disposal.</div></div>
+            </div>
+            <div class="accordion-item border-0 border-bottom bg-transparent py-2">
+              <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent text-dark fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#npf7">How long does a New Panvel 2BHK renovation or modular interior take?</button></h3>
+              <div id="npf7" class="accordion-collapse collapse" data-bs-parent="#newPanvelFaqAccordion"><div class="accordion-body small text-secondary">Modular-only carpentry installations typically take 40 to 45 working days after 3D design sign-off and society permission. Full CIDCO civil renovations involving demolition, plumbing re-piping, bathroom waterproofing, ponding test curing, and tiling take 50 to 65 working days.</div></div>
+            </div>
+            <div class="accordion-item border-0 bg-transparent py-2">
+              <h3 class="accordion-header"><button class="accordion-button collapsed bg-transparent text-dark fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#npf8">Where is your nearest physical experience centre near New Panvel?</button></h3>
+              <div id="npf8" class="accordion-collapse collapse" data-bs-parent="#newPanvelFaqAccordion"><div class="accordion-body small text-secondary">Our nearest walk-in studio is our Kharghar Experience Centre &amp; Shop at Ltd., Ground Floor, Shree Shantiniketan CHS, Shop no - 14, Plot No.8A, opp. Little World Mall, Sector 8, Kharghar, Navi Mumbai 410210 (open daily 9:00 AM to 9:00 PM — approx. 15 minutes from New Panvel via the Sion-Panvel Highway), alongside our Kopar Khairane HQ and Ghansoli store.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conversion CTA Banner -->
+  <section class="py-5 text-center text-white" style="background: linear-gradient(135deg, #189ba6 0%, #0d6e77 100%);">
+    <div class="container py-2">
+      <h2 class="h2 font-luxury fw-bold mb-2 text-white" style="color: #ffffff !important;">Planning a Flat Interior or Renovation in New Panvel?</h2>
+      <p class="mb-4 mx-auto" style="max-width: 680px; color: #f8fafc !important;">Schedule a free site measurement and itemized BOQ consultation tailored to your New Panvel apartment layout.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I%20would%20like%20a%20free%20consultation%20for%20my%20New%20Panvel%20flat" target="_blank" rel="noopener" class="btn btn-dark btn-lg px-4 fw-bold rounded-pill" data-cta-name="bottom_whatsapp_new_panvel" data-cta-location="new_panvel_bottom_cta">
+          <i class="fab fa-whatsapp me-2"></i>Chat on WhatsApp
+        </a>
+        <a href="tel:+918369297174" class="btn btn-light btn-lg px-4 fw-bold rounded-pill text-dark" data-cta-name="bottom_call_new_panvel" data-cta-location="new_panvel_bottom_cta">
+          <i class="fas fa-phone-alt me-2"></i>+91 83692 97174
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="floating-widgets">
+    <a style="background-color: #25D366 !important; color: #ffffff !important; border-color: #25D366 !important;" aria-label="WhatsApp" class="float-btn float-whatsapp" href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I'm%20interested%20in%20New%20Panvel%20interior%20design." target="_blank" rel="noopener">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <a aria-label="Call Us" class="float-btn float-call" href="tel:+918369297174">
+      <i class="fas fa-phone-alt"></i>
+    </a>
+  </div>`;
+---
+<Layout title={title} description={description} canonical={canonical} schema={schema} showNaviMumbaiFooter={false}>
+  <link rel="preload" as="image" href="/assets/images/hero_bg.webp" fetchpriority="high" slot="head" />
+  <Fragment set:html={bodyContent} />
+</Layout>
+
+<script is:inline>
+  (function hydrateNewPanvelVideo() {
+    var video = document.getElementById('newPanvelHeroVideo');
+    if (!video) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) return;
+    function loadVideo() {
+      var sources = video.querySelectorAll('source[data-src]');
+      if (!sources.length) return;
+      sources.forEach(function(s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
+      video.addEventListener('playing', function onPlay() {
+        video.style.opacity = '1';
+        video.removeEventListener('playing', onPlay);
+      });
+      video.load();
+      var p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(function(){});
+    }
+    function triggerLoad() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadVideo, { timeout: 1200 });
+      } else {
+        setTimeout(loadVideo, 350);
+      }
+    }
+    if (document.readyState === 'complete') {
+      triggerLoad();
+    } else {
+      window.addEventListener('load', triggerLoad, { once: true });
+    }
+  })();
+</script>

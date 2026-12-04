@@ -837,6 +837,7 @@ const isDev = import.meta.env.DEV;
         fbq('init', '555410081511945');
         fbq('track', 'PageView');
       } else {
+        window.dataLayer = window.dataLayer || [];
         // Mock gtag in development to prevent calls from throwing errors
         window.gtag = function() {
           console.log("[Localhost Dev Gtag Call]:", arguments);
@@ -844,7 +845,7 @@ const isDev = import.meta.env.DEV;
       }
     })();
 
-    // Always define trackCTAClick globally in both development and production
+    // Centralized CTA & Lead Conversion Tracking (single source of truth across all pages/forms)
     function trackCTAClick(ctaName, ctaLocation) {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
@@ -859,6 +860,69 @@ const isDev = import.meta.env.DEV;
         });
       }
     }
+    window.trackCTAClick = trackCTAClick;
+
+    window.trackLeadConversion = function(formType, locationLabel, formEl) {
+      var now = Date.now();
+      if (formEl && formEl.__svdLeadLock && (now - formEl.__svdLeadLock) < 1000) {
+        return false;
+      }
+      if (formEl) {
+        formEl.__svdLeadLock = now;
+      }
+      var safeType = formType || 'lead_form';
+      var safeLoc = locationLabel || window.location.pathname || '/';
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        'event': 'generate_lead',
+        'form_type': safeType,
+        'cta_location': safeLoc
+      });
+      if (window.gtag) {
+        gtag('event', 'generate_lead', {
+          'event_category': 'lead_form',
+          'event_label': safeType,
+          'location': safeLoc
+        });
+      }
+      if (window.fbq) {
+        fbq('track', 'Lead', {
+          content_name: safeType,
+          content_category: safeLoc
+        });
+      }
+      return true;
+    };
+
+    (function attachCentralizedClickTracking() {
+      function deriveLocation(el) {
+        if (el.getAttribute('data-cta-location')) return el.getAttribute('data-cta-location');
+        if (el.closest('.floating-widgets')) return 'floating_widget';
+        if (el.closest('.dc-mobile-bottom-bar')) return 'mobile_sticky_bar';
+        if (el.closest('.hero-banner-section')) return 'hero_banner';
+        if (el.closest('footer')) return 'footer';
+        return window.location.pathname || 'page_body';
+      }
+      document.addEventListener('click', function(e) {
+        var target = e.target.closest('a[href*="wa.me"], a[href^="tel:"], .btn-cta-consult, .dc-item-quote, [data-cta-name]');
+        if (!target) return;
+        var href = target.getAttribute('href') || '';
+        var loc = deriveLocation(target);
+        if (href.indexOf('wa.me') !== -1) {
+          trackCTAClick(target.getAttribute('data-cta-name') || 'whatsapp_cta', loc);
+          if (window.gtag) {
+            gtag('event', 'contact', { 'event_category': 'whatsapp', 'event_label': loc });
+          }
+        } else if (href.indexOf('tel:') === 0) {
+          trackCTAClick(target.getAttribute('data-cta-name') || 'phone_call', loc);
+          if (window.gtag) {
+            gtag('event', 'contact', { 'event_category': 'phone', 'event_label': loc });
+          }
+        } else {
+          trackCTAClick(target.getAttribute('data-cta-name') || 'consultation_popup_open', loc);
+        }
+      }, { passive: true });
+    })();
   </script>
 
   <!-- Light Theme Override matching services.html -->
