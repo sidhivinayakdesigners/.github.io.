@@ -1,0 +1,1405 @@
+---
+/**
+ * WhatsApp-style Guided Enquiry Chat Widget
+ * Global floating assistant that qualifies visitor requirements in 6 quick taps
+ * and stores structured lead records directly into the configured database
+ * without redirecting away from the website.
+ */
+import { CHAT_DB_CONFIG } from '../data/chatDbConfig.js';
+---
+
+<div id="svdChatRoot" class="svd-chat-root" aria-live="polite" data-db-config={JSON.stringify(CHAT_DB_CONFIG)}>
+  <!-- Fallback Launcher (shown on desktop pages that don't render .floating-widgets) -->
+  <button
+    type="button"
+    id="svdChatLauncher"
+    class="svd-cb-launcher"
+    aria-label="Open WhatsApp Enquiry Assistant"
+    data-svd-chat-trigger="true"
+    style="display: none;"
+  >
+    <i class="fab fa-whatsapp"></i>
+    <span class="svd-cb-unread" aria-hidden="true">1</span>
+  </button>
+
+  <!-- Subtle Greeting Bubble next to WhatsApp Launcher (Desktop) -->
+  <div id="svdChatNudge" class="svd-cb-nudge" role="button" tabindex="0" style="display: none;" data-svd-chat-trigger="true">
+    <span class="svd-cb-nudge-dot"></span>
+    <span>Plan your home interior · <strong>Chat now</strong></span>
+    <span id="svdChatNudgeClose" class="svd-cb-nudge-close" role="button" aria-label="Dismiss greeting">&times;</span>
+  </div>
+
+  <!-- Main WhatsApp-Styled Chat Card -->
+  <div
+    id="svdChatWidget"
+    class="svd-chatbot"
+    role="dialog"
+    aria-label="Siddhivinayak Enquiry Assistant"
+    aria-hidden="true"
+  >
+    <!-- Dark WhatsApp Header -->
+    <div class="svd-cb-head">
+      <div class="svd-cb-id">
+        <div class="svd-cb-avatar">
+          <img src="/assets/images/logo_icon.webp" alt="Siddhivinayak Designers" width="38" height="38" />
+        </div>
+        <div>
+          <div class="svd-cb-title">Siddhivinayak &middot; Enquiry</div>
+          <div class="svd-cb-status">
+            <span class="svd-cb-dot-live"></span> online
+          </div>
+        </div>
+      </div>
+      <button type="button" id="svdChatClose" class="svd-cb-close" aria-label="Close chat">&#10005;</button>
+    </div>
+
+    <!-- Step Progress Bar -->
+    <div class="svd-cb-progress" aria-hidden="true">
+      <div class="svd-cb-pdots" id="svdChatDots"></div>
+      <span class="svd-cb-pcount" id="svdChatCounter">1 / 4</span>
+    </div>
+
+    <!-- WhatsApp Chat Body -->
+    <div class="svd-cb-body" id="svdChatBody"></div>
+
+    <!-- Bottom Input Bar (matches WhatsApp layout) -->
+    <div class="svd-cb-foot">
+      <input
+        type="text"
+        id="svdChatFootInput"
+        class="svd-cb-typedin"
+        placeholder="Tap an option above..."
+        disabled
+        aria-hidden="true"
+      />
+      <button
+        type="button"
+        id="svdChatFootSend"
+        class="svd-cb-typedsend"
+        aria-label="Send"
+        title="Send"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="#ffffff" aria-hidden="true">
+          <path d="M2 21l21-9L2 3v7l15 2-15 2z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .svd-chat-root {
+    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Hide widget & launcher when lightboxes or consultation modal are active */
+  body.catalog-lightbox-open .svd-chat-root,
+  body.lightbox-open .svd-chat-root,
+  body.gallery-modal-open .svd-chat-root,
+  body.consultation-popup-open .svd-chat-root {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Unread badge attached to existing .float-whatsapp / mobile bar icon */
+  .svd-float-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff !important;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 19px;
+    text-align: center;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .dc-item-whatsapp .svd-float-badge {
+    top: 4px;
+    right: 14%;
+    min-width: 16px;
+    height: 16px;
+    font-size: 10px;
+    line-height: 16px;
+    padding: 0 4px;
+    border-width: 1.5px;
+  }
+
+  .floating-widgets .float-whatsapp {
+    position: relative;
+  }
+
+  /* Fallback Launcher Button */
+  .svd-cb-launcher {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: #25d366 !important;
+    color: #ffffff !important;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    cursor: pointer;
+    z-index: 9998;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .svd-cb-launcher:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.52);
+  }
+
+  .svd-cb-unread {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    border: 2px solid #ffffff;
+  }
+
+  /* Desktop Greeting Pill */
+  .svd-cb-nudge {
+    position: fixed;
+    bottom: 2.45rem;
+    right: 6.2rem;
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border: 1px solid rgba(7, 94, 84, 0.2);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    cursor: pointer;
+    z-index: 9998;
+    animation: svdNudgeIn 0.35s ease;
+  }
+
+  .svd-cb-nudge strong {
+    color: #075e54 !important;
+  }
+
+  .svd-cb-nudge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #25d366;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.22);
+  }
+
+  .svd-cb-nudge-close {
+    margin-left: 2px;
+    font-size: 15px;
+    line-height: 1;
+    color: #64748b !important;
+    padding: 0 2px;
+  }
+
+  .svd-cb-nudge-close:hover {
+    color: #0f172a !important;
+  }
+
+  /* Main Chat Window */
+  .svd-chatbot {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 365px;
+    max-width: calc(100vw - 24px);
+    height: 520px;
+    max-height: calc(100vh - 96px);
+    max-height: calc(100dvh - 96px);
+    background: #efeae2 !important;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 55px rgba(15, 23, 42, 0.32), 0 0 0 1px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000010;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(18px) scale(0.96);
+    transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.24s ease;
+  }
+
+  .svd-chatbot.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Header */
+  .svd-cb-head {
+    background: linear-gradient(135deg, #075e54 0%, #0b6e62 100%) !important;
+    color: #ffffff !important;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .svd-cb-id {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .svd-cb-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #ffffff;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .svd-cb-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .svd-cb-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #ffffff !important;
+    line-height: 1.2;
+  }
+
+  .svd-cb-status {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.88) !important;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+  }
+
+  .svd-cb-dot-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #25d366;
+    display: inline-block;
+    box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.3);
+  }
+
+  .svd-cb-close {
+    background: transparent !important;
+    border: none;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 17px;
+    line-height: 1;
+    padding: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .svd-cb-close:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+  }
+
+  /* Progress Strip */
+  .svd-cb-progress {
+    background: #f5f2eb !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .svd-cb-pdots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .svd-cb-pdot {
+    width: 16px;
+    height: 4px;
+    border-radius: 999px;
+    background: #d6d0c4;
+    transition: all 0.25s ease;
+  }
+
+  .svd-cb-pdot.done {
+    background: #25d366;
+  }
+
+  .svd-cb-pdot.on {
+    width: 24px;
+    background: #075e54;
+  }
+
+  .svd-cb-pcount {
+    font-size: 11px;
+    font-weight: 700;
+    color: #54656f !important;
+  }
+
+  /* Body with subtle WhatsApp-style background pattern */
+  .svd-cb-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    background-color: #efeae2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%239b8f7e' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cpath d='M18 22h18v12H24l-6 5z'/%3E%3Ccircle cx='88' cy='26' r='8'/%3E%3Cpath d='M70 74l12-10 12 10v14H70z'/%3E%3Crect x='16' y='74' width='20' height='14' rx='3'/%3E%3Cpath d='M52 46l6 6 10-10'/%3E%3C/g%3E%3C/svg%3E");
+    scroll-behavior: smooth;
+  }
+
+  .svd-cb-row {
+    display: flex;
+    width: 100%;
+    animation: svdMsgPop 0.22s ease forwards;
+  }
+
+  .svd-cb-row.bot {
+    justify-content: flex-start;
+  }
+
+  .svd-cb-row.me {
+    justify-content: flex-end;
+  }
+
+  .svd-cb-msg {
+    max-width: 85%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13.3px;
+    line-height: 1.45;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(11, 20, 26, 0.12);
+    word-wrap: break-word;
+  }
+
+  .svd-cb-msg.bot {
+    background: #ffffff !important;
+    color: #111b21 !important;
+    border-top-left-radius: 2px;
+  }
+
+  .svd-cb-msg.me {
+    background: #d9fdd3 !important;
+    color: #111b21 !important;
+    border-top-right-radius: 2px;
+  }
+
+  .svd-cb-tick {
+    font-size: 11px;
+    color: #53bdeb;
+    margin-left: 5px;
+    font-weight: 700;
+  }
+
+  /* Typing Dots */
+  .svd-cb-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 11px 14px;
+  }
+
+  .svd-cb-typing span {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: #8696a0;
+    animation: svdTypingBounce 1.1s infinite ease-in-out;
+  }
+
+  .svd-cb-typing span:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+
+  .svd-cb-typing span:nth-child(3) {
+    animation-delay: 0.32s;
+  }
+
+  /* Quick-Reply Option Chips */
+  .svd-cb-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 7px;
+    margin-top: 4px;
+    animation: svdMsgPop 0.25s ease forwards;
+  }
+
+  .svd-cb-chip {
+    background: #ffffff !important;
+    color: #075e54 !important;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: all 0.18s ease;
+    line-height: 1.25;
+  }
+
+  .svd-cb-chip:hover {
+    background: #e7fce3 !important;
+    border-color: #128c7e;
+    transform: translateY(-1px);
+  }
+
+  .svd-cb-back-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2px;
+  }
+
+  .svd-cb-back-btn {
+    background: transparent !important;
+    border: none;
+    color: #54656f !important;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 6px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* Inline Contact Capture Form Bubble */
+  .svd-cb-form-card {
+    background: #ffffff !important;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 2px 6px rgba(11, 20, 26, 0.12);
+    width: 92%;
+    align-self: flex-end;
+    border: 1px solid rgba(7, 94, 84, 0.14);
+    animation: svdMsgPop 0.25s ease forwards;
+  }
+
+  .svd-cb-field {
+    margin-bottom: 9px;
+  }
+
+  .svd-cb-field label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #3b4a54 !important;
+    margin-bottom: 3px;
+  }
+
+  .svd-cb-input {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: #111b21 !important;
+    background: #f8fafc !important;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .svd-cb-input:focus {
+    border-color: #128c7e;
+    background: #ffffff !important;
+  }
+
+  .svd-cb-phone-wrap {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+
+  .svd-cb-phone-wrap:focus-within {
+    border-color: #128c7e;
+    background: #ffffff;
+  }
+
+  .svd-cb-phone-prefix {
+    padding: 8px 9px;
+    background: #e2e8f0;
+    color: #1e293b !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+  }
+
+  .svd-cb-phone-wrap input {
+    border: none !important;
+    background: transparent !important;
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: #111b21 !important;
+    outline: none;
+  }
+
+  .svd-cb-err {
+    color: #dc2626 !important;
+    font-size: 11.5px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: none;
+  }
+
+  .svd-cb-submit {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 14px;
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%) !important;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(18, 140, 126, 0.28);
+  }
+
+  .svd-cb-submit:hover {
+    filter: brightness(1.04);
+  }
+
+  /* Done Action Card */
+  .svd-cb-done {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+    animation: svdMsgPop 0.25s ease forwards;
+  }
+
+  .svd-cb-wasend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #25d366 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 999px;
+    box-shadow: 0 5px 15px rgba(37, 211, 102, 0.35);
+    transition: transform 0.2s ease;
+  }
+
+  .svd-cb-wasend:hover {
+    transform: translateY(-1px);
+    color: #ffffff !important;
+  }
+
+  .svd-cb-quotecta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff !important;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 9px 12px;
+    text-decoration: none !important;
+    color: #111b21 !important;
+    transition: border-color 0.2s ease;
+  }
+
+  .svd-cb-quotecta:hover {
+    border-color: #189ba6;
+  }
+
+  .svd-cb-qc-main {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a !important;
+  }
+
+  .svd-cb-qc-sub {
+    display: block;
+    font-size: 11px;
+    color: #64748b !important;
+  }
+
+  .svd-cb-qc-arrow {
+    font-size: 15px;
+    color: #189ba6 !important;
+    font-weight: 700;
+  }
+
+  .svd-cb-restart {
+    align-self: center;
+    background: transparent !important;
+    border: none;
+    color: #54656f !important;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+
+  .svd-cb-restart:hover {
+    color: #075e54 !important;
+    text-decoration: underline;
+  }
+
+  /* Footer Bar */
+  .svd-cb-foot {
+    background: #f0f2f5 !important;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    flex-shrink: 0;
+  }
+
+  .svd-cb-typedin {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-radius: 999px;
+    background: #ffffff !important;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    color: #667781 !important;
+    outline: none;
+  }
+
+  .svd-cb-typedsend {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #1ea885 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(30, 168, 133, 0.35);
+  }
+
+  @keyframes svdTypingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  @keyframes svdMsgPop {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes svdNudgeIn {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Responsive Mobile Adjustments */
+  @media (max-width: 991px) {
+    .svd-cb-nudge,
+    .svd-cb-launcher {
+      display: none !important;
+    }
+
+    .svd-chatbot {
+      right: 10px;
+      left: 10px;
+      width: auto;
+      max-width: none;
+      bottom: 76px;
+      height: 470px;
+      max-height: calc(100vh - 144px);
+      max-height: calc(100dvh - 144px);
+    }
+  }
+</style>
+
+<script is:inline>
+  (function initSiddhivinayakWhatsappChat() {
+    if (window.__svdChatInitialized) return;
+    window.__svdChatInitialized = true;
+
+    var STEPS = ['planning', 'location', 'size', 'capture'];
+
+    var PROMPTS = {
+      planning: "Hi! I'm the Siddhivinayak enquiry assistant. What are you planning?",
+      location: 'Great choice! Where in Navi Mumbai is your property?',
+      size: 'Roughly how big is the space?',
+      capture: "Perfect! Leave your name & mobile number so our design team can prepare your estimate."
+    };
+
+    var OPTIONS = {
+      planning: ['New home', 'CIDCO / Renovation', 'Modular kitchen', 'Commercial'],
+      location: ['Kopar Khairane / Vashi', 'Kharghar / Seawoods', 'Panvel / New Panvel', 'Nerul / Belapur', 'Ghansoli / Airoli / Ulwe', 'Other location']
+    };
+
+    var rootEl = document.getElementById('svdChatRoot');
+    var widget = document.getElementById('svdChatWidget');
+    var bodyEl = document.getElementById('svdChatBody');
+    var dotsEl = document.getElementById('svdChatDots');
+    var counterEl = document.getElementById('svdChatCounter');
+    var footInput = document.getElementById('svdChatFootInput');
+    var footSend = document.getElementById('svdChatFootSend');
+    var closeBtn = document.getElementById('svdChatClose');
+    var launcherBtn = document.getElementById('svdChatLauncher');
+    var nudgeEl = document.getElementById('svdChatNudge');
+    var nudgeCloseBtn = document.getElementById('svdChatNudgeClose');
+
+    var dbConfig = {};
+    try {
+      dbConfig = JSON.parse((rootEl && rootEl.getAttribute('data-db-config')) || '{}');
+    } catch (e) {
+      dbConfig = {};
+    }
+
+    if (!widget || !bodyEl || !dotsEl || !counterEl) return;
+
+    var state = {
+      open: false,
+      step: 'planning',
+      answers: {},
+      contact: { name: '', phone: '' },
+      messages: [],
+      typing: false,
+      started: false,
+      saveStatus: null,
+      lastPayload: null,
+      timerId: null
+    };
+
+    function isImmersiveGalleryPage() {
+      var p = window.location.pathname || '';
+      return p.indexOf('-photos') !== -1 ||
+        p.indexOf('/modern-4bhk-penthouse-kharghar') !== -1 ||
+        p.indexOf('/contemporary-3bhk-flat-kopar-khairane') !== -1 ||
+        p.indexOf('/contemporary-4bhk-penthouse-seawoods') !== -1 ||
+        p.indexOf('/elegant-2bhk-flat-vashi') !== -1 ||
+        p.indexOf('/contemporary-3bhk-house-belapur') !== -1 ||
+        p.indexOf('/rustic-3bhk-home-nerul') !== -1;
+    }
+
+    function isModalActive() {
+      var b = document.body;
+      return b.classList.contains('consultation-popup-open') ||
+        b.classList.contains('lightbox-open') ||
+        b.classList.contains('gallery-modal-open') ||
+        b.classList.contains('catalog-lightbox-open');
+    }
+
+    function isBotAgent() {
+      return /Googlebot|Mediapartners-Google|AdsBot-Google|bingbot|Baiduspider|Lighthouse|PTST|HeadlessChrome|Chrome-Lighthouse/i.test(navigator.userAgent);
+    }
+
+    function getStepOptions(stepName) {
+      if (stepName === 'size') {
+        return state.answers.planning === 'Commercial'
+          ? ['< 1,000 sq ft', '1,000–2,500 sq ft', '2,500+ sq ft']
+          : ['1 BHK', '2 BHK', '3 BHK', '4+ BHK / Duplex'];
+      }
+      return OPTIONS[stepName] || [];
+    }
+
+    function saveLeadToDatabase(payload) {
+      if (dbConfig && dbConfig.supabaseUrl && dbConfig.supabaseAnonKey) {
+        var baseUrl = String(dbConfig.supabaseUrl).replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+        var tableName = dbConfig.supabaseTable || 'chat_leads';
+        var apiKey = String(dbConfig.supabaseAnonKey).trim();
+        var reqHeaders = {
+          'Content-Type': 'application/json',
+          'apikey': apiKey,
+          'Prefer': 'return=minimal'
+        };
+        // Only legacy JWT anon keys use Authorization: Bearer; sb_publishable_* keys use apikey only
+        if (apiKey.indexOf('eyJ') === 0) {
+          reqHeaders['Authorization'] = 'Bearer ' + apiKey;
+        }
+        return fetch(baseUrl + '/rest/v1/' + encodeURIComponent(tableName), {
+          method: 'POST',
+          headers: reqHeaders,
+          body: JSON.stringify(payload)
+        }).then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return { ok: true, mode: 'supabase' };
+        }).catch(function(err) {
+          return { ok: false, error: err && err.message ? err.message : 'network_error' };
+        });
+      }
+
+      if (dbConfig && dbConfig.endpointUrl) {
+        return fetch(dbConfig.endpointUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        }).then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return { ok: true, mode: 'webhook' };
+        }).catch(function(err) {
+          return { ok: false, error: err && err.message ? err.message : 'network_error' };
+        });
+      }
+
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn('[Siddhivinayak Chat] No database endpoint configured in src/data/chatDbConfig.js');
+      }
+      return Promise.resolve({ ok: false, unconfigured: true });
+    }
+
+    function renderProgress() {
+      var idx = state.step === 'done' ? STEPS.length : STEPS.indexOf(state.step);
+      if (idx < 0) idx = 0;
+      dotsEl.innerHTML = '';
+      for (var i = 0; i < STEPS.length; i++) {
+        var dot = document.createElement('span');
+        dot.className = 'svd-cb-pdot' + (i < idx ? ' done' : '') + (i === idx ? ' on' : '');
+        dotsEl.appendChild(dot);
+      }
+      counterEl.textContent = (Math.min(idx + 1, STEPS.length)) + ' / ' + STEPS.length;
+    }
+
+    function renderBody() {
+      bodyEl.innerHTML = '';
+
+      for (var i = 0; i < state.messages.length; i++) {
+        var m = state.messages[i];
+        var row = document.createElement('div');
+        row.className = 'svd-cb-row ' + m.from;
+
+        var bubble = document.createElement('div');
+        bubble.className = 'svd-cb-msg ' + m.from;
+        bubble.textContent = m.text;
+
+        if (m.from === 'me') {
+          var tick = document.createElement('span');
+          tick.className = 'svd-cb-tick';
+          tick.textContent = '✓✓';
+          bubble.appendChild(tick);
+        }
+
+        row.appendChild(bubble);
+        bodyEl.appendChild(row);
+      }
+
+      if (state.typing) {
+        var tRow = document.createElement('div');
+        tRow.className = 'svd-cb-row bot';
+        var tBubble = document.createElement('div');
+        tBubble.className = 'svd-cb-msg bot svd-cb-typing';
+        tBubble.setAttribute('aria-label', 'typing');
+        tBubble.innerHTML = '<span></span><span></span><span></span>';
+        tRow.appendChild(tBubble);
+        bodyEl.appendChild(tRow);
+      } else if (state.step === 'capture') {
+        renderCaptureForm();
+      } else if (state.step === 'done') {
+        renderDoneActions();
+      } else {
+        var opts = getStepOptions(state.step);
+        if (opts.length) {
+          var chipsWrap = document.createElement('div');
+          chipsWrap.className = 'svd-cb-chips';
+          for (var j = 0; j < opts.length; j++) {
+            (function(optVal) {
+              var chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = 'svd-cb-chip';
+              chip.textContent = optVal;
+              chip.addEventListener('click', function() {
+                selectOption(optVal);
+              });
+              chipsWrap.appendChild(chip);
+            })(opts[j]);
+          }
+          bodyEl.appendChild(chipsWrap);
+        }
+
+        var stepIdx = STEPS.indexOf(state.step);
+        if (stepIdx > 0) {
+          var backRow = document.createElement('div');
+          backRow.className = 'svd-cb-back-row';
+          var backBtn = document.createElement('button');
+          backBtn.type = 'button';
+          backBtn.className = 'svd-cb-back-btn';
+          backBtn.textContent = '← Previous question';
+          backBtn.addEventListener('click', goBackOneStep);
+          backRow.appendChild(backBtn);
+          bodyEl.appendChild(backRow);
+        }
+      }
+
+      if (footInput) {
+        if (state.step === 'capture') {
+          footInput.placeholder = 'Fill in your details above...';
+        } else if (state.step === 'done') {
+          footInput.placeholder = 'All set! Our team will contact you shortly';
+        } else {
+          footInput.placeholder = 'Tap an option above...';
+        }
+      }
+
+      renderProgress();
+      bodyEl.scrollTop = bodyEl.scrollHeight;
+    }
+
+    function renderCaptureForm() {
+      var card = document.createElement('form');
+      card.className = 'svd-cb-form-card';
+      card.id = 'svdChatCaptureForm';
+
+      var nameField = document.createElement('div');
+      nameField.className = 'svd-cb-field';
+      var nameLabel = document.createElement('label');
+      nameLabel.setAttribute('for', 'svdChatName');
+      nameLabel.textContent = 'Your Name';
+      var nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.id = 'svdChatName';
+      nameInput.className = 'svd-cb-input';
+      nameInput.placeholder = 'Enter your name';
+      nameInput.autocomplete = 'name';
+      nameInput.required = true;
+      nameInput.value = state.contact.name || '';
+      nameField.appendChild(nameLabel);
+      nameField.appendChild(nameInput);
+
+      var phoneField = document.createElement('div');
+      phoneField.className = 'svd-cb-field';
+      var phoneLabel = document.createElement('label');
+      phoneLabel.setAttribute('for', 'svdChatPhone');
+      phoneLabel.textContent = 'Mobile Number';
+      var phoneWrap = document.createElement('div');
+      phoneWrap.className = 'svd-cb-phone-wrap';
+      var prefix = document.createElement('span');
+      prefix.className = 'svd-cb-phone-prefix';
+      prefix.textContent = '+91';
+      var phoneInput = document.createElement('input');
+      phoneInput.type = 'tel';
+      phoneInput.id = 'svdChatPhone';
+      phoneInput.placeholder = '10-digit mobile number';
+      phoneInput.inputMode = 'numeric';
+      phoneInput.autocomplete = 'tel';
+      phoneInput.required = true;
+      phoneInput.value = state.contact.phone || '';
+      phoneWrap.appendChild(prefix);
+      phoneWrap.appendChild(phoneInput);
+      phoneField.appendChild(phoneLabel);
+      phoneField.appendChild(phoneWrap);
+
+      var errEl = document.createElement('div');
+      errEl.className = 'svd-cb-err';
+      errEl.id = 'svdChatFormErr';
+
+      var submitBtn = document.createElement('button');
+      submitBtn.type = 'submit';
+      submitBtn.className = 'svd-cb-submit';
+      submitBtn.textContent = 'Submit Enquiry →';
+
+      card.appendChild(nameField);
+      card.appendChild(phoneField);
+      card.appendChild(errEl);
+      card.appendChild(submitBtn);
+
+      var backRow = document.createElement('div');
+      backRow.className = 'svd-cb-back-row';
+      backRow.style.marginTop = '8px';
+      var backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.className = 'svd-cb-back-btn';
+      backBtn.textContent = '← Change space size';
+      backBtn.addEventListener('click', goBackOneStep);
+      backRow.appendChild(backBtn);
+      card.appendChild(backRow);
+
+      card.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var cleanName = (nameInput.value || '').trim();
+        if (cleanName.length < 2 || !/[A-Za-z]/.test(cleanName)) {
+          errEl.textContent = 'Please enter a valid name.';
+          errEl.style.display = 'block';
+          nameInput.focus();
+          return;
+        }
+        var digits = (phoneInput.value || '').replace(/\D/g, '');
+        if (digits.length > 10 && digits.indexOf('91') === 0) {
+          digits = digits.slice(-10);
+        }
+        if (!/^[6-9]\d{9}$/.test(digits)) {
+          errEl.textContent = 'Please enter a valid 10-digit Indian mobile number.';
+          errEl.style.display = 'block';
+          phoneInput.focus();
+          return;
+        }
+        errEl.style.display = 'none';
+        completeLeadCapture(cleanName, digits, card);
+      });
+
+      bodyEl.appendChild(card);
+    }
+
+    function renderDoneActions() {
+      var wrap = document.createElement('div');
+      wrap.className = 'svd-cb-done';
+
+      if (state.saveStatus && !state.saveStatus.ok) {
+        if (!state.saveStatus.unconfigured && state.lastPayload) {
+          var retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.className = 'svd-cb-submit';
+          retryBtn.textContent = 'Retry Saving Details';
+          retryBtn.addEventListener('click', function() {
+            state.typing = true;
+            renderBody();
+            saveLeadToDatabase(state.lastPayload).then(function(res) {
+              state.typing = false;
+              state.saveStatus = res;
+              if (res.ok) {
+                state.messages.push({
+                  from: 'bot',
+                  text: 'Saved! ✓ Our design team will reach out shortly on +91 ' + state.contact.phone + '.'
+                });
+              }
+              renderBody();
+            });
+          });
+          wrap.appendChild(retryBtn);
+        }
+
+        var callLink = document.createElement('a');
+        callLink.className = 'svd-cb-wasend';
+        callLink.href = 'tel:+918369297174';
+        callLink.innerHTML = '<i class="fas fa-phone-alt"></i> Call +91 83692 97174';
+        wrap.appendChild(callLink);
+      }
+
+      var quizLink = document.createElement('a');
+      quizLink.className = 'svd-cb-quotecta';
+      quizLink.href = '/design-brief/';
+      quizLink.innerHTML = '<span><span class="svd-cb-qc-main">Want a custom moodboard?</span><span class="svd-cb-qc-sub">Take our 90-sec room style quiz</span></span><span class="svd-cb-qc-arrow" aria-hidden="true">→</span>';
+
+      var restartBtn = document.createElement('button');
+      restartBtn.type = 'button';
+      restartBtn.className = 'svd-cb-restart';
+      restartBtn.textContent = '↺ Start over';
+      restartBtn.addEventListener('click', function() {
+        startConversation(false);
+      });
+
+      wrap.appendChild(quizLink);
+      wrap.appendChild(restartBtn);
+      bodyEl.appendChild(wrap);
+    }
+
+    function selectOption(optionText) {
+      window.clearTimeout(state.timerId);
+      try { sessionStorage.setItem('svd_chat_interacted', 'true'); } catch (e) {}
+
+      var currentIdx = STEPS.indexOf(state.step);
+      state.answers[state.step] = optionText;
+      state.messages.push({ from: 'me', text: optionText });
+
+      var nextStep = STEPS[currentIdx + 1];
+      if (!nextStep) return;
+
+      state.typing = true;
+      renderBody();
+
+      state.timerId = window.setTimeout(function() {
+        state.typing = false;
+        state.step = nextStep;
+        state.messages.push({ from: 'bot', text: PROMPTS[nextStep] });
+        renderBody();
+      }, 650);
+    }
+
+    function goBackOneStep() {
+      var idx = STEPS.indexOf(state.step);
+      if (idx <= 0) return;
+      window.clearTimeout(state.timerId);
+      var prevStep = STEPS[idx - 1];
+      delete state.answers[prevStep];
+      state.step = prevStep;
+      // Remove trailing bot prompt + previous answer so history stays clean
+      if (state.messages.length >= 2 && state.messages[state.messages.length - 1].from === 'bot') {
+        state.messages.pop();
+      }
+      if (state.messages.length >= 1 && state.messages[state.messages.length - 1].from === 'me') {
+        state.messages.pop();
+      }
+      state.typing = false;
+      renderBody();
+    }
+
+    function completeLeadCapture(cleanName, cleanPhone, formEl) {
+      state.contact = { name: cleanName, phone: cleanPhone };
+      state.messages.push({ from: 'me', text: cleanName + ' · +91 ' + cleanPhone });
+      state.typing = true;
+      renderBody();
+
+      try {
+        sessionStorage.setItem('svd_chat_interacted', 'true');
+      } catch (e) {}
+
+      var payload = {
+        planning: state.answers.planning || '',
+        location: state.answers.location || '',
+        size: state.answers.size || '',
+        name: cleanName,
+        phone: '+91' + cleanPhone,
+        page_url: window.location.pathname || '/',
+        submitted_at: new Date().toISOString()
+      };
+      state.lastPayload = payload;
+
+      saveLeadToDatabase(payload).then(function(res) {
+        state.typing = false;
+        state.saveStatus = res;
+        state.step = 'done';
+
+        if (res.ok) {
+          try { localStorage.setItem('consultationFormSubmitted', 'true'); } catch (e) {}
+          if (typeof window.trackLeadConversion === 'function') {
+            window.trackLeadConversion('chat_enquiry_db', state.answers.location || window.location.pathname, formEl);
+          }
+          state.messages.push({
+            from: 'bot',
+            text: 'Thank you, ' + cleanName + '! ✓ Your project details have been saved. Our design team will reach out shortly on +91 ' + cleanPhone + '.'
+          });
+        } else if (res.unconfigured) {
+          state.messages.push({
+            from: 'bot',
+            text: 'Thanks, ' + cleanName + '! Our enquiry database is not connected yet — please call us directly on +91 83692 97174 so we can assist you right away.'
+          });
+        } else {
+          state.messages.push({
+            from: 'bot',
+            text: 'Sorry, we could not save your enquiry right now. Please tap Retry below or call +91 83692 97174.'
+          });
+        }
+        renderBody();
+      });
+    }
+
+    function startConversation(autoTriggered) {
+      window.clearTimeout(state.timerId);
+      state.started = true;
+      state.step = 'planning';
+      state.answers = {};
+      state.contact = { name: '', phone: '' };
+      state.messages = [];
+      state.saveStatus = null;
+      state.lastPayload = null;
+      state.typing = true;
+      renderBody();
+
+      var intro = autoTriggered
+        ? 'Hey! Looking to design your home? ✨ Answer a few quick questions for a free consultation & estimate.'
+        : 'Hey, thanks for reaching out! 👋 Answer a few quick questions and our designer will get back to you.';
+
+      state.timerId = window.setTimeout(function() {
+        state.messages.push({ from: 'bot', text: intro });
+        state.typing = true;
+        renderBody();
+
+        state.timerId = window.setTimeout(function() {
+          state.typing = false;
+          state.messages.push({ from: 'bot', text: PROMPTS.planning });
+          renderBody();
+        }, 750);
+      }, 450);
+    }
+
+    function clearUnreadBadges() {
+      var badges = document.querySelectorAll('.svd-float-badge, .svd-cb-unread');
+      for (var i = 0; i < badges.length; i++) {
+        badges[i].style.display = 'none';
+      }
+      if (nudgeEl) nudgeEl.style.display = 'none';
+    }
+
+    function openChat(autoTriggered) {
+      if (isModalActive()) return;
+      state.open = true;
+      widget.classList.add('open');
+      widget.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('svd-chat-open');
+      clearUnreadBadges();
+      try { sessionStorage.setItem('svd_chat_interacted', 'true'); } catch (e) {}
+
+      if (!state.started) {
+        startConversation(!!autoTriggered);
+      }
+    }
+
+    function closeChat() {
+      state.open = false;
+      widget.classList.remove('open');
+      widget.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('svd-chat-open');
+      try { sessionStorage.setItem('svd_chat_dismissed', 'true'); } catch (e) {}
+    }
+
+    window.openWhatsappChat = openChat;
+    window.closeWhatsappChat = closeChat;
+
+    // Attach badges & click interception to floating WhatsApp buttons + mobile bottom bar
+    function wireTriggers() {
+      var hasNativeFloat = false;
+      var nativeFloatBtns = document.querySelectorAll('.floating-widgets .float-whatsapp');
+      for (var i = 0; i < nativeFloatBtns.length; i++) {
+        hasNativeFloat = true;
+        var btn = nativeFloatBtns[i];
+        btn.setAttribute('data-svd-chat-trigger', 'true');
+        if (!btn.querySelector('.svd-float-badge')) {
+          var badge = document.createElement('span');
+          badge.className = 'svd-float-badge';
+          badge.textContent = '1';
+          btn.appendChild(badge);
+        }
+      }
+
+      var mobileWaBtn = document.querySelector('#dcMobileBottomBar .dc-item-whatsapp');
+      if (mobileWaBtn) {
+        mobileWaBtn.setAttribute('data-svd-chat-trigger', 'true');
+        if (!mobileWaBtn.querySelector('.svd-float-badge')) {
+          var mBadge = document.createElement('span');
+          mBadge.className = 'svd-float-badge';
+          mBadge.textContent = '1';
+          mobileWaBtn.appendChild(mBadge);
+        }
+      }
+
+      if (!hasNativeFloat && !isImmersiveGalleryPage() && launcherBtn) {
+        launcherBtn.style.display = 'flex';
+      }
+
+      // Show subtle desktop nudge if not dismissed
+      var dismissed = false;
+      try { dismissed = sessionStorage.getItem('svd_chat_dismissed') === 'true'; } catch (e) {}
+      if (!dismissed && !isImmersiveGalleryPage() && window.innerWidth >= 992 && nudgeEl) {
+        nudgeEl.style.display = 'flex';
+        nudgeEl.style.right = '6.2rem';
+        nudgeEl.style.bottom = hasNativeFloat ? '6.65rem' : '2.45rem';
+      }
+    }
+
+    document.addEventListener('click', function(e) {
+      if (e.target && e.target.id === 'svdChatNudgeClose') {
+        e.stopPropagation();
+        if (nudgeEl) nudgeEl.style.display = 'none';
+        try { sessionStorage.setItem('svd_chat_dismissed', 'true'); } catch (err) {}
+        return;
+      }
+      var trigger = e.target && e.target.closest ? e.target.closest('.floating-widgets .float-whatsapp, #dcMobileBottomBar .dc-item-whatsapp, [data-svd-chat-trigger="true"]') : null;
+      if (trigger) {
+        e.preventDefault();
+        openChat(false);
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeChat);
+    }
+
+    if (footSend) {
+      footSend.addEventListener('click', function() {
+        var form = document.getElementById('svdChatCaptureForm');
+        if (form) {
+          if (typeof form.requestSubmit === 'function') {
+            form.requestSubmit();
+          } else {
+            form.dispatchEvent(new Event('submit', { cancelable: true }));
+          }
+        }
+      });
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && state.open) {
+        closeChat();
+      }
+    });
+
+    function setup() {
+      wireTriggers();
+      // Gently auto-open once on desktop if visitor hasn't dismissed/submitted & not on quiz/immersive pages
+      var p = window.location.pathname || '';
+      var skipAuto = isImmersiveGalleryPage() ||
+        p.indexOf('/design-brief') !== -1 ||
+        p.indexOf('/calculator') !== -1 ||
+        p.indexOf('/kitchen-calculator') !== -1 ||
+        p.indexOf('/wardrobe-calculator') !== -1;
+
+      var dismissed = false;
+      var submitted = false;
+      try {
+        dismissed = sessionStorage.getItem('svd_chat_dismissed') === 'true' || sessionStorage.getItem('svd_chat_interacted') === 'true';
+        submitted = localStorage.getItem('consultationFormSubmitted') === 'true';
+      } catch (e) {}
+
+      if (!skipAuto && !dismissed && !submitted && !isBotAgent() && window.innerWidth >= 992) {
+        window.setTimeout(function() {
+          if (!state.open && !isModalActive()) {
+            openChat(true);
+          }
+        }, 5000);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setup);
+    } else {
+      setup();
+    }
+  })();
+</script>

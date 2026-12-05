@@ -105,34 +105,116 @@ const schema = `{
 }`;
 const bodyContent = `<style>
     .hero-banner-section {
-      min-height: 92vh;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      margin-top: 0 !important;
       padding-top: 75px !important;
-      background-color: #0f172a;
+      background-color: #f3f6f8;
     }
     .hero-video-bg {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       z-index: 1;
       pointer-events: none;
     }
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(15,23,42,0.52) 0%, rgba(15,23,42,0.74) 100%);
-      z-index: 1;
+    .hero-overlay-box {
+      background-color: transparent !important;
+      backdrop-filter: none !important;
+      max-width: 780px;
+      border: none !important;
+      padding: 28px 24px !important;
     }
-    .btn-cta-consult {
+    .hero-banner-section .btn.btn-cta-consult,
+    .hero-banner-section .btn.btn-cta-consult * {
       background-color: #189ba6 !important;
       color: #ffffff !important;
+      font-family: 'Open Sans', sans-serif !important;
       font-weight: 700 !important;
-      box-shadow: 0 4px 15px rgba(24,155,166,0.35);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(24, 155, 166, 0.35);
+    }
+    .btn-cta-consult:hover {
+      background-color: #127c85 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(24, 155, 166, 0.5);
+    }
+    @media (max-width: 991px) {
+      .hero-banner-section {
+        height: calc(100vh - var(--nav-height, 56px)) !important;
+        height: calc(100svh - var(--nav-height, 56px)) !important;
+        min-height: calc(100vh - var(--nav-height, 56px)) !important;
+        min-height: calc(100svh - var(--nav-height, 56px)) !important;
+        max-height: calc(100vh - var(--nav-height, 56px)) !important;
+        max-height: calc(100svh - var(--nav-height, 56px)) !important;
+        position: relative !important;
+        overflow: hidden !important;
+      }
+      .hero-video-bg {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        transform: none !important;
+        pointer-events: none !important;
+      }
+    }
+    @media (max-width: 767px) {
+      .hero-overlay-box {
+        padding: 24px 15px !important;
+        margin: 0 10px !important;
+      }
+      .glimpse-card {
+        width: 280px !important;
+        height: 340px !important;
+      }
+      .glimpse-title-area h2 {
+        font-size: 1.5rem !important;
+      }
+      .glimpse-title-area p {
+        font-size: 0.85rem !important;
+      }
+      .glimpse-quote-btn {
+        font-size: 0.85rem !important;
+        padding: 8px 16px !important;
+      }
+    }
+    .glimpse-card {
+      width: 380px !important;
+      height: 450px !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      position: relative !important;
+      flex-shrink: 0 !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+      background-color: #222 !important;
+    }
+    .glimpse-card img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    }
+    .glimpse-card:hover img {
+      transform: scale(1.08) !important;
+    }
+    .glimpse-card-overlay {
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 100%) !important;
+      padding: 20px !important;
+    }
+    .glimpse-card-title, .glimpse-card-title * {
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4) !important;
     }
     .node-card {
       transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -142,43 +224,678 @@ const bodyContent = `<style>
       box-shadow: 0 12px 26px rgba(24,155,166,0.12);
       border-color: rgba(24,155,166,0.45) !important;
     }
-    @media (max-width: 991px) {
-      .hero-banner-section {
-        height: calc(100vh - var(--nav-height, 56px)) !important;
-        height: calc(100svh - var(--nav-height, 56px)) !important;
-        min-height: calc(100vh - var(--nav-height, 56px)) !important;
-        min-height: calc(100svh - var(--nav-height, 56px)) !important;
-      }
-    }
-    #npCivilSection, #npSectorGrid, #npGuide, #npReviews, #npFaq {
-      content-visibility: auto;
-      contain-intrinsic-size: 1px 600px;
-    }
   </style>
 
-  <!-- Hero Section with Instant WebP LCP Backdrop + Deferred Video Hydration -->
+  <!-- Hero Section with Instant WebP Poster + Bright Deferred Video Background -->
   <section class="position-relative hero-banner-section overflow-hidden">
-    <img src="/assets/images/hero_bg.webp" alt="Modern home interior showcase" width="1024" height="768" fetchpriority="high" decoding="sync" class="hero-video-bg" style="z-index: 0;" />
+    <img src="/assets/images/hero_bg.webp" alt="Interior Designer in New Panvel Home Showcase" width="1024" height="768" fetchpriority="high" decoding="sync" class="hero-video-bg" style="z-index: 0;" />
     <video id="newPanvelHeroVideo" muted loop playsinline preload="none" poster="/assets/images/hero_bg.webp" aria-hidden="true" tabindex="-1" class="hero-video-bg" style="opacity: 0; transition: opacity 0.4s ease;">
       <source data-src="/assets/videos/interior-designers-navi-mumbai-siddhivinayak-designers.webm" type="video/webm" />
       <source data-src="/assets/videos/interior-designers-navi-mumbai-siddhivinayak-designers.mp4" type="video/mp4" />
     </video>
-    <div class="hero-scrim"></div>
     <div class="container text-center py-4 position-relative" style="z-index: 2;">
-      <div class="mx-auto px-3 py-4" style="max-width: 840px;">
-        <span class="badge text-wrap px-3 py-2 text-uppercase fw-bold mb-3" style="background: rgba(24,155,166,0.94); color: #ffffff !important; letter-spacing: 0.6px; white-space: normal; max-width: 100%; line-height: 1.45; font-size: clamp(0.68rem, 2.6vw, 0.78rem);">New Panvel East &amp; West • Khanda Colony • Takka • Sukapur (410206)</span>
-        <h1 class="fw-bold text-white mb-3" style="font-size: clamp(1.75rem, 3.6vw, 2.5rem); color: #ffffff !important;">Interior Designer in New Panvel for CIDCO Flats &amp; Modern Homes</h1>
-        <p class="mb-4" style="font-size: 1rem; color: #f1f5f9 !important;">Turnkey flat interiors, CIDCO CHS civil &amp; plumbing modernization, BWR/BWP marine ply modular kitchens, sliding wardrobes &amp; false ceilings with locked itemized BOQ billing.</p>
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-          <button type="button" class="btn btn-cta-consult px-4 py-2 rounded-pill border-0" data-cta-name="hero_consult_new_panvel" data-cta-location="new_panvel_hero" onclick="window.openConsultationPopup && window.openConsultationPopup(true)">
-            Book Free New Panvel Site Visit
+      <div class="hero-overlay-box mx-auto px-4 py-3">
+        <h1 class="fw-bold text-white mb-2" style="font-size: clamp(1.35rem, 2.8vw, 1.85rem) !important; color: #ffffff !important; letter-spacing: -0.4px; font-family: 'Montserrat', sans-serif; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);">Interior Designer in New Panvel, Navi Mumbai</h1>
+        <p class="mb-3" style="font-size: 0.9rem !important; color: rgba(255,255,255,0.95) !important; font-family: 'Open Sans', sans-serif; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);">CIDCO &amp; Modern Home Interiors • 100% BWP Marine Ply • 45-Day Handover</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <button type="button" class="btn btn-cta-consult px-4 py-2 fw-bold rounded-2 text-white border-0" data-cta-name="hero_consult_new_panvel" data-cta-location="new_panvel_hero" style="font-size: 0.9rem !important; padding: 9px 22px !important;" onclick="window.openConsultationPopup && window.openConsultationPopup(true)">
+            Book Free Consultation
           </button>
-          <a href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I%20need%20an%20interior%20design%20BOQ%20quote%20for%20my%20flat%20in%20New%20Panvel" target="_blank" rel="noopener" class="btn px-4 py-2 rounded-pill fw-bold text-white" style="background: #25D366; border: none;" data-cta-name="hero_whatsapp_new_panvel" data-cta-location="new_panvel_hero">
+          <a href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I%20need%20an%20interior%20design%20BOQ%20quote%20for%20my%20flat%20in%20New%20Panvel" target="_blank" rel="noopener" class="btn px-4 py-2 fw-bold rounded-2 text-white border-0" style="background: #25D366 !important; color: #ffffff !important; font-size: 0.9rem !important; padding: 9px 20px !important;" data-cta-name="hero_whatsapp_new_panvel" data-cta-location="new_panvel_hero">
             <i class="fab fa-whatsapp me-1"></i> WhatsApp Instant Quote
           </a>
         </div>
-        <div class="mt-3">
-          <a href="/cities/interior-designers-navi-mumbai/panvel/" class="small text-white text-decoration-underline" style="color: #e2e8f0 !important;">Looking for Palaspe Phata, Bhadav or Shedung mega-townships? Visit our Panvel Hub &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Authority & Detailed Scope Strip (Below Hero Video) -->
+  <section class="py-3 py-md-4 shadow-sm" style="background-color: #0c1824; border-bottom: 2px solid #189ba6;">
+    <div class="container text-center">
+      <span class="badge text-wrap px-3 py-1 text-uppercase fw-bold mb-2" style="background: rgba(24,155,166,0.94); color: #ffffff !important; letter-spacing: 0.6px; white-space: normal; max-width: 100%; line-height: 1.45; font-size: clamp(0.68rem, 2.2vw, 0.76rem); padding: 6px 14px;">New Panvel East &amp; West • Khanda Colony • Takka • Sukapur (410206)</span>
+      <h2 class="h5 fw-bold text-white mb-1" style="color: #ffffff !important; font-family: 'Montserrat', sans-serif;">Interior Designer in New Panvel for CIDCO Flats &amp; Modern Homes</h2>
+      <p class="small mb-2 mx-auto" style="color: rgba(255,255,255,0.86) !important; max-width: 820px; font-family: 'Open Sans', sans-serif;">Turnkey Flat Interiors, CIDCO CHS Civil &amp; Plumbing Modernization, BWR/BWP Marine Ply Kitchens &amp; Locked BOQ</p>
+      <a href="/cities/interior-designers-navi-mumbai/panvel/" class="small text-decoration-underline fw-semibold" style="color: #5eead4 !important;">Looking for Palaspe Phata, Bhadav or Shedung mega-townships? Visit our Panvel Hub &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Get a Glimpse of New Panvel Modular & Renovation Concepts -->
+  <section class="glimpse-section" id="glimpseSection">
+    <div class="container">
+      <div class="glimpse-header" data-aos="fade-up">
+        <div class="glimpse-title-area">
+          <h2>New Panvel Room &amp; CIDCO Upgrade Concepts</h2>
+          <p>Moisture-sealed modular kitchens, loft wardrobes, study niches &amp; civil makeovers suited for New Panvel floor plans</p>
+        </div>
+        <a href="https://wa.me/918369297174?text=Hi,%20I%20would%20like%20a%20free%20BOQ%20quote%20for%20my%20New%20Panvel%20flat%20interiors" class="glimpse-quote-btn" data-cta-name="glimpse_quote_new_panvel" data-cta-location="new_panvel_glimpse_header" target="_blank" rel="noopener">Get Free Quote</a>
+      </div>
+
+      <div class="glimpse-carousel-wrapper" data-aos="fade-up" data-aos-delay="100">
+        <button class="glimpse-arrow glimpse-arrow-left" id="glimpsePrevBtn" aria-label="Previous">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="glimpse-carousel-container" id="glimpseCarousel">
+          <a href="/modular-kitchens/" class="glimpse-card" style="text-decoration: none;">
+            <img src="/assets/images/modular-kitchen/aqua-dream-l-shaped-modular-kitchen.webp" alt="BWR and IS:710 BWP L-Shape Kitchen Concept for New Panvel CHS Apartments" loading="lazy" decoding="async" width="940" height="564" />
+            <div class="glimpse-card-overlay">
+              <h3 class="glimpse-card-title">Dry-Balcony &amp; BWP Modular Kitchens</h3>
+            </div>
+          </a>
+
+          <a href="/living-room/" class="glimpse-card" style="text-decoration: none;">
+            <img src="/assets/images/living-room/arched-partition-modern-living-room-design-tv-unit.webp" alt="Modern Living Room Partition and TV Wall Panelling Concept for New Panvel Flats" loading="lazy" decoding="async" width="940" height="564" />
+            <div class="glimpse-card-overlay">
+              <h3 class="glimpse-card-title">Living Partitions &amp; TV Wall Panelling</h3>
+            </div>
+          </a>
+
+          <a href="/bedroom-wardrobes/" class="glimpse-card" style="text-decoration: none;">
+            <img src="/assets/images/wardrobe/wardrobe-with-attached-study-cum-dressing-unit.webp" alt="Floor-to-Ceiling Wardrobe with Study and Overhead Loft for New Panvel Homes" loading="lazy" decoding="async" width="940" height="564" />
+            <div class="glimpse-card-overlay">
+              <h3 class="glimpse-card-title">Loft Wardrobes &amp; Dresser Units</h3>
+            </div>
+          </a>
+
+          <a href="/2bhk-interior/" class="glimpse-card" style="text-decoration: none;">
+            <img src="/assets/images/2bhk/2bhk-house-interior-design-with-compact-round-dining-table.webp" alt="Full 2BHK CIDCO Apartment Renovation Concept in New Panvel" loading="lazy" decoding="async" width="940" height="564" />
+            <div class="glimpse-card-overlay">
+              <h3 class="glimpse-card-title">2BHK CIDCO Flat Remodeling</h3>
+            </div>
+          </a>
+
+          <a href="/false-ceiling/" class="glimpse-card" style="text-decoration: none;">
+            <img src="/assets/images/bedroom/bedroom-interior-where-the-bed-with-a-cushioned-headboard-lends-a-cosy-vibe.webp" alt="Gyproc False Ceiling with Cove LED and Rewired Lighting Concept" loading="lazy" decoding="async" width="940" height="564" />
+            <div class="glimpse-card-overlay">
+              <h3 class="glimpse-card-title">Gyproc Ceilings &amp; Full Rewiring</h3>
+            </div>
+          </a>
+
+          <a href="/space-saving/" class="glimpse-card" style="text-decoration: none;">
+            <img src="/assets/images/space-saving/space-saving-modern-bedroom-with-murphy-bed.webp" alt="Space-Saving Murphy Bed and Study Workstation Concept for Compact Sectors" loading="lazy" decoding="async" width="940" height="564" />
+            <div class="glimpse-card-overlay">
+              <h3 class="glimpse-card-title">Space-Saving Murphy &amp; Study Units</h3>
+            </div>
+          </a>
+        </div>
+
+        <button class="glimpse-arrow glimpse-arrow-right" id="glimpseNextBtn" aria-label="Next">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Representative New Panvel Layout & Budget Showcase Section -->
+  <section class="delivered-section" id="deliveredSection">
+    <div class="container">
+      <div class="delivered-header d-flex flex-column align-items-start mb-4" data-aos="fade-up">
+        <span class="badge-pill-green mb-2"><i class="fas fa-drafting-compass me-1"></i> Representative New Panvel Design Showcases</span>
+        <h2 class="font-luxury fw-bold mb-2 text-dark text-start" style="color: #111111 !important; font-size: 1.65rem; letter-spacing: -0.5px; font-family: 'Open Sans', sans-serif;">Recommended Interior Concepts &amp; Budgets for New Panvel Flats</h2>
+        <p class="text-secondary mb-0 text-start" style="font-size: 1rem; max-width: 880px; line-height: 1.5; font-family: 'Open Sans', sans-serif;">Indicative interior and civil modernization scopes tailored for residential plots, CHS flats, and row houses across New Panvel East, New Panvel West, Khanda Colony, Takka, and Sukapur (representative concept visuals from our catalog; genuine Navi Mumbai site handovers appear below).</p>
+      </div>
+
+      <div class="delivered-carousel-wrapper" data-aos="fade-up" data-aos-delay="100">
+        <button class="glimpse-arrow glimpse-arrow-left" id="deliveredPrevBtn" aria-label="Previous">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="delivered-carousel-container" id="deliveredCarousel">
+          <!-- Card 1: New Panvel East 2BHK CHS Turnkey -->
+          <div class="delivered-card">
+            <a href="/gallery/2bhk-flat-renovation-in-new-panvel/" class="delivered-card-link-wrapper">
+              <div class="delivered-card-img-wrapper">
+                <img src="/assets/images/modular-kitchen/aqua-dream-l-shaped-modular-kitchen.webp" alt="Representative 2BHK Society Flat Turnkey Renovation Concept for New Panvel East" loading="lazy" decoding="async" width="940" height="564" />
+                <div class="delivered-card-photo-count">
+                  <i class="fas fa-layer-group"></i> <span>Concept Guide</span>
+                </div>
+              </div>
+              <div class="delivered-card-info">
+                <h3 class="delivered-card-title" title="2BHK Society Flat Renovation Concept for New Panvel East">2BHK CHS Renovation Concept</h3>
+                <p class="delivered-card-subtitle"><i class="fas fa-map-marker-alt text-teal me-1" style="color: #189ba6;"></i> New Panvel East (410206) &bull; Representative Concept</p>
+                <hr class="card-divider" />
+                <div class="delivered-card-specs">
+                  <div class="spec-col" style="flex: 2;">
+                    <span class="spec-label">Scope</span>
+                    <span class="spec-val">CPVC Plumbing, Bathroom Waterproofing, Modular Woodwork</span>
+                  </div>
+                  <div class="spec-col border-start-custom" style="flex: 1;">
+                    <span class="spec-label">BHK</span>
+                    <span class="spec-val">2-BHK</span>
+                  </div>
+                  <div class="spec-col border-start-custom" style="flex: 1.5;">
+                    <span class="spec-label">Indicative</span>
+                    <span class="spec-val">₹5.6 - 7.5 L</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <a href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I'm%20interested%20in%20the%202BHK%20CHS%20renovation%20concept%20for%20New%20Panvel%20East" target="_blank" rel="noopener" class="delivered-card-cta">
+              <i class="fab fa-whatsapp me-1"></i> Get New Panvel East Quote
+            </a>
+          </div>
+
+          <!-- Card 2: New Panvel West Modular Upgrade -->
+          <div class="delivered-card">
+            <a href="/gallery/2bhk-flat-renovation-in-new-panvel-photos/" class="delivered-card-link-wrapper">
+              <div class="delivered-card-img-wrapper">
+                <img src="/assets/images/2bhk/modern-2bhk-house-living-room-with-minimalistic-style-tv-unit.webp" alt="Representative 2BHK Modular Interior Concept for New Panvel West" loading="lazy" decoding="async" width="940" height="564" />
+                <div class="delivered-card-photo-count">
+                  <i class="fas fa-layer-group"></i> <span>Concept Gallery</span>
+                </div>
+              </div>
+              <div class="delivered-card-info">
+                <h3 class="delivered-card-title" title="2BHK Modern Modular Upgrade Concept for New Panvel West">2BHK Modular Upgrade Concept</h3>
+                <p class="delivered-card-subtitle"><i class="fas fa-map-marker-alt text-teal me-1" style="color: #189ba6;"></i> New Panvel West (410206) &bull; Representative Concept</p>
+                <hr class="card-divider" />
+                <div class="delivered-card-specs">
+                  <div class="spec-col" style="flex: 2;">
+                    <span class="spec-label">Scope</span>
+                    <span class="spec-val">BWR Marine Kitchen, 2 Loft Wardrobes, TV Wall &amp; Ceiling</span>
+                  </div>
+                  <div class="spec-col border-start-custom" style="flex: 1;">
+                    <span class="spec-label">BHK</span>
+                    <span class="spec-val">2-BHK</span>
+                  </div>
+                  <div class="spec-col border-start-custom" style="flex: 1.5;">
+                    <span class="spec-label">Indicative</span>
+                    <span class="spec-val">₹3.8 - 5.8 L</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <a href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I'm%20interested%20in%20a%202BHK%20modular%20interior%20package%20for%20New%20Panvel%20West" target="_blank" rel="noopener" class="delivered-card-cta">
+              <i class="fab fa-whatsapp me-1"></i> Get New Panvel West Quote
+            </a>
+          </div>
+
+          <!-- Card 3: Khanda Colony 3BHK Full Home -->
+          <div class="delivered-card">
+            <a href="/3bhk-interior/" class="delivered-card-link-wrapper">
+              <div class="delivered-card-img-wrapper">
+                <img src="/assets/images/3bhk/living-cum-dining-area-3bhk-house-design.webp" alt="Representative 3BHK Family Apartment Concept for Khanda Colony New Panvel" loading="lazy" decoding="async" width="940" height="564" />
+                <div class="delivered-card-photo-count">
+                  <i class="fas fa-layer-group"></i> <span>Concept Guide</span>
+                </div>
+              </div>
+              <div class="delivered-card-info">
+                <h3 class="delivered-card-title" title="3BHK Family Apartment Interior Concept for Khanda Colony">3BHK Family Upgrade Concept</h3>
+                <p class="delivered-card-subtitle"><i class="fas fa-map-marker-alt text-teal me-1" style="color: #189ba6;"></i> Khanda Colony (410206) &bull; Representative Concept</p>
+                <hr class="card-divider" />
+                <div class="delivered-card-specs">
+                  <div class="spec-col" style="flex: 2;">
+                    <span class="spec-label">Scope</span>
+                    <span class="spec-val">Parallel BWP Kitchen, 3 Sliding Wardrobes, Full Rewiring</span>
+                  </div>
+                  <div class="spec-col border-start-custom" style="flex: 1;">
+                    <span class="spec-label">BHK</span>
+                    <span class="spec-val">3-BHK</span>
+                  </div>
+                  <div class="spec-col border-start-custom" style="flex: 1.5;">
+                    <span class="spec-label">Indicative</span>
+                    <span class="spec-val">₹8.0 - 12.0 L</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <a href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I'm%20interested%20in%20a%203BHK%20interior%20upgrade%20for%20Khanda%20Colony%20New%20Panvel" target="_blank" rel="noopener" class="delivered-card-cta">
+              <i class="fab fa-whatsapp me-1"></i> Get Khanda Colony Quote
+            </a>
+          </div>
+
+          <!-- Card 4: Takka & Sukapur 1BHK Smart Space -->
+          <div class="delivered-card">
+            <a href="/1bhk-interior/" class="delivered-card-link-wrapper">
+              <div class="delivered-card-img-wrapper">
+                <img src="/assets/images/1bhk/modern-1-bhk-home-straight-kitchen-with-muted-colours-and-clean-lines.webp" alt="Representative 1BHK Compact Flat Concept for Takka and Sukapur" loading="lazy" decoding="async" width="940" height="564" />
+                <div class="delivered-card-photo-count">
+                  <i class="fas fa-layer-group"></i> <span>Concept Guide</span>
+                </div>
+              </div>
+              <div class="delivered-card-info">
+                <h3 class="delivered-card-title" title="1BHK Space-Saving Concept for Takka and Sukapur New Panvel">1BHK Smart Space Concept</h3>
+                <p class="delivered-card-subtitle"><i class="fas fa-map-marker-alt text-teal me-1" style="color: #189ba6;"></i> Takka &amp; Sukapur (410206) &bull; Representative Concept</p>
+                <hr class="card-divider" />
+                <div class="delivered-card-specs">
+                  <div class="spec-col" style="flex: 2;">
+                    <span class="spec-label">Scope</span>
+                    <span class="spec-val">Straight Kitchen, Foldable Study, Hydraulic Bed &amp; Paint</span>
+                  </div>
+                  <div class="spec-col border-start-custom" style="flex: 1;">
+                    <span class="spec-label">BHK</span>
+                    <span class="spec-val">1-BHK</span>
+                  </div>
+                  <div class="spec-col border-start-custom" style="flex: 1.5;">
+                    <span class="spec-label">Indicative</span>
+                    <span class="spec-val">₹3.2 - 4.8 L</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <a href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I'm%20interested%20in%20a%201BHK%20interior%20package%20for%20Takka%20/%20Sukapur%20Panvel" target="_blank" rel="noopener" class="delivered-card-cta">
+              <i class="fab fa-whatsapp me-1"></i> Get 1BHK New Panvel Quote
+            </a>
+          </div>
+
+          <!-- Card 5: Row House / Builder Floor Civil & Turnkey -->
+          <div class="delivered-card">
+            <a href="/complete-home-interior/" class="delivered-card-link-wrapper">
+              <div class="delivered-card-img-wrapper">
+                <img src="/assets/images/3bhk/home-3-bhk-design-with-red-l-shaped-kitchen.webp" alt="Representative Row House and Builder Floor Turnkey Concept in New Panvel" loading="lazy" decoding="async" width="940" height="564" />
+                <div class="delivered-card-photo-count">
+                  <i class="fas fa-layer-group"></i> <span>Concept Guide</span>
+                </div>
+              </div>
+              <div class="delivered-card-info">
+                <h3 class="delivered-card-title" title="Row House and Independent Plot Turnkey Concept for New Panvel">Row House / Plot Turnkey Concept</h3>
+                <p class="delivered-card-subtitle"><i class="fas fa-map-marker-alt text-teal me-1" style="color: #189ba6;"></i> New Panvel Plots (410206) &bull; Representative Concept</p>
+                <hr class="card-divider" />
+                <div class="delivered-card-specs">
+                  <div class="spec-col" style="flex: 2;">
+                    <span class="spec-label">Scope</span>
+                    <span class="spec-val">Civil Redo, Wet-Zone Waterproofing, IS:710 BWP Woodwork</span>
+                  </div>
+                  <div class="spec-col border-start-custom" style="flex: 1;">
+                    <span class="spec-label">Config</span>
+                    <span class="spec-val">3BHK+</span>
+                  </div>
+                  <div class="spec-col border-start-custom" style="flex: 1.5;">
+                    <span class="spec-label">Indicative</span>
+                    <span class="spec-val">₹11.5 - 16.5 L+</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <a href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I'm%20interested%20in%20a%20row%20house%20/%20builder%20floor%20turnkey%20quote%20in%20New%20Panvel" target="_blank" rel="noopener" class="delivered-card-cta">
+              <i class="fab fa-whatsapp me-1"></i> Get Row House Estimate
+            </a>
+          </div>
+        </div>
+
+        <button class="glimpse-arrow glimpse-arrow-right" id="deliveredNextBtn" aria-label="Next">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browse Our Popular Designs Section (Matches City Pages) -->
+  <section class="py-5 catalog-directory-section" id="designsShowcase" style="background-color: #ffffff !important; background: #ffffff !important;">
+    <div class="container py-5">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="section-title font-luxury mb-3" style="font-size: 2.4rem; color: #151413 !important;">Browse Our Popular Designs</h2>
+        <div class="mx-auto mb-3" style="width: 40px; height: 1.5px; background: #B89047; opacity: 0.6;"></div>
+        <span class="d-md-none text-muted d-block text-center small" style="font-size: 0.8rem; letter-spacing: 0.5px; color: #888888 !important;"><i class="fas fa-hand-pointer me-1" style="color: #189ba6 !important;"></i> Swipe horizontally to explore designs</span>
+      </div>
+
+      <div class="row g-4" id="homeDesignGrid">
+        <!-- 1. Living Room -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <a class="text-decoration-none d-block h-100" href="/living-room/">
+            <div class="design-catalog-card h-100 d-flex flex-column" style="cursor: pointer; background-color: #ffffff !important; border: 1px solid #e6e2db !important;">
+              <div class="position-relative overflow-hidden" style="border-radius: 6px 6px 0 0;">
+                <img alt="Living Room Interior Design" class="img-fluid w-100" loading="lazy" src="/assets/images/living-room/eclectic-living-room-with-wall-mounted-tv-unit.webp" draggable="false" style="height: 260px; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" width="940" height="564" />
+                <span style="position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);color:#ffffff !important;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:500;letter-spacing:0.5px;">62 designs</span>
+              </div>
+              <div class="p-3" style="border-top: 1px solid rgba(184,144,71,0.15);">
+                <h3 class="mb-2 font-luxury" style="font-size: 1rem; font-weight: 600; color: #151413 !important;">Living Room</h3>
+                <span class="d-inline-block px-3 py-1 mt-1" style="border: 1px solid rgba(184,144,71,0.5); border-radius: 4px; color: #B89047 !important; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;">Open Designs <i class="fas fa-arrow-right ms-1"></i></span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 2. Master Bedroom -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <a class="text-decoration-none d-block h-100" href="/bedroom-wardrobes/">
+            <div class="design-catalog-card h-100 d-flex flex-column" style="cursor: pointer; background-color: #ffffff !important; border: 1px solid #e6e2db !important;">
+              <div class="position-relative overflow-hidden" style="border-radius: 6px 6px 0 0;">
+                <img alt="Master Bedroom Interior Design" class="img-fluid w-100" loading="lazy" src="/assets/images/bedroom/modern-bedroom-in-gray-and-wood.webp" draggable="false" style="height: 260px; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" width="940" height="564" />
+                <span style="position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);color:#ffffff !important;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:500;letter-spacing:0.5px;">86 designs</span>
+              </div>
+              <div class="p-3" style="border-top: 1px solid rgba(184,144,71,0.15);">
+                <h3 class="mb-2 font-luxury" style="font-size: 1rem; font-weight: 600; color: #151413 !important;">Master Bedroom</h3>
+                <span class="d-inline-block px-3 py-1 mt-1" style="border: 1px solid rgba(184,144,71,0.5); border-radius: 4px; color: #B89047 !important; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;">Open Designs <i class="fas fa-arrow-right ms-1"></i></span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 3. Wardrobe -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <a class="text-decoration-none d-block h-100" href="/bedroom-wardrobes/">
+            <div class="design-catalog-card h-100 d-flex flex-column" style="cursor: pointer; background-color: #ffffff !important; border: 1px solid #e6e2db !important;">
+              <div class="position-relative overflow-hidden" style="border-radius: 6px 6px 0 0;">
+                <img alt="Modular Wardrobe Design" class="img-fluid w-100" loading="lazy" src="/assets/images/wardrobe/wardrobe-with-attached-study-cum-dressing-unit.webp" draggable="false" style="height: 260px; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" width="940" height="564" />
+                <span style="position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);color:#ffffff !important;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:500;letter-spacing:0.5px;">73 designs</span>
+              </div>
+              <div class="p-3" style="border-top: 1px solid rgba(184,144,71,0.15);">
+                <h3 class="mb-2 font-luxury" style="font-size: 1rem; font-weight: 600; color: #151413 !important;">Wardrobe</h3>
+                <span class="d-inline-block px-3 py-1 mt-1" style="border: 1px solid rgba(184,144,71,0.5); border-radius: 4px; color: #B89047 !important; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;">Open Designs <i class="fas fa-arrow-right ms-1"></i></span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 4. Dining Room -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+          <a class="text-decoration-none d-block h-100" href="/dining-room/">
+            <div class="design-catalog-card h-100 d-flex flex-column" style="cursor: pointer; background-color: #ffffff !important; border: 1px solid #e6e2db !important;">
+              <div class="position-relative overflow-hidden" style="border-radius: 6px 6px 0 0;">
+                <img alt="Dining Room Interior Design" class="img-fluid w-100" loading="lazy" src="/assets/images/dining-room/dining-room-interior-design-with-wooden-dining-table-two-chairs-and-bench.webp" draggable="false" style="height: 260px; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" width="940" height="564" />
+                <span style="position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);color:#ffffff !important;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:500;letter-spacing:0.5px;">54 designs</span>
+              </div>
+              <div class="p-3" style="border-top: 1px solid rgba(184,144,71,0.15);">
+                <h3 class="mb-2 font-luxury" style="font-size: 1rem; font-weight: 600; color: #151413 !important;">Dining Room</h3>
+                <span class="d-inline-block px-3 py-1 mt-1" style="border: 1px solid rgba(184,144,71,0.5); border-radius: 4px; color: #B89047 !important; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;">Open Designs <i class="fas fa-arrow-right ms-1"></i></span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 5. Modular Kitchen -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <a class="text-decoration-none d-block h-100" href="/modular-kitchens/">
+            <div class="design-catalog-card h-100 d-flex flex-column" style="cursor: pointer; background-color: #ffffff !important; border: 1px solid #e6e2db !important;">
+              <div class="position-relative overflow-hidden" style="border-radius: 6px 6px 0 0;">
+                <img alt="Modular Kitchen Interior Design" class="img-fluid w-100" loading="lazy" src="/assets/images/modular-kitchen/kitchen-with-foldable-breakfast-table-and-yellow-chairs.webp" draggable="false" style="height: 260px; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" width="940" height="564" />
+                <span style="position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);color:#ffffff !important;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:500;letter-spacing:0.5px;">69 designs</span>
+              </div>
+              <div class="p-3" style="border-top: 1px solid rgba(184,144,71,0.15);">
+                <h3 class="mb-2 font-luxury" style="font-size: 1rem; font-weight: 600; color: #151413 !important;">Modular Kitchen</h3>
+                <span class="d-inline-block px-3 py-1 mt-1" style="border: 1px solid rgba(184,144,71,0.5); border-radius: 4px; color: #B89047 !important; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;">Open Designs <i class="fas fa-arrow-right ms-1"></i></span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 6. 2 BHK Home -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <a class="text-decoration-none d-block h-100" href="/2bhk-interior/">
+            <div class="design-catalog-card h-100 d-flex flex-column" style="cursor: pointer; background-color: #ffffff !important; border: 1px solid #e6e2db !important;">
+              <div class="position-relative overflow-hidden" style="border-radius: 6px 6px 0 0;">
+                <img alt="2 BHK Full Home Interior" class="img-fluid w-100" loading="lazy" src="/assets/images/2bhk/2bhk-interior-design-with-hidden-tv-unit-storage.webp" draggable="false" style="height: 260px; object-fit: cover; transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" width="940" height="564" />
+                <span style="position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);color:#ffffff !important;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:500;letter-spacing:0.5px;">111 designs</span>
+              </div>
+              <div class="p-3" style="border-top: 1px solid rgba(184,144,71,0.15);">
+                <h3 class="mb-2 font-luxury" style="font-size: 1rem; font-weight: 600; color: #151413 !important;">2 BHK Home</h3>
+                <span class="d-inline-block px-3 py-1 mt-1" style="border: 1px solid rgba(184,144,71,0.5); border-radius: 4px; color: #B89047 !important; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;">Open Designs <i class="fas fa-arrow-right ms-1"></i></span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a class="btn btn-outline-gold px-4 py-2 text-uppercase font-luxury" href="/services/" style="letter-spacing: 2px; font-size: 0.8rem; font-weight: 600; border: 1px solid rgba(184,144,71,0.6); color: #B89047; border-radius: 4px;">
+          View All Designs <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Cost Estimator Cards Section -->
+  <section class="py-5 livspace-estimate-section position-relative" id="livspaceEstimateSection" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important; padding-top: 75px; padding-bottom: 85px;">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <div class="container py-2">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="mb-2" style="font-size: clamp(1.9rem, 4vw, 2.6rem); color: #0f172a !important; font-weight: 800; letter-spacing: -0.5px;">
+          Get the estimate for your <span class="ls-highlight-text" id="lsDynamicWord">Wardrobe</span>
+        </h2>
+        <p class="text-muted mb-0" style="font-size: 1.05rem; color: #64748b !important; font-weight: 500;">
+          Calculate the approximate budget for modular woodwork or full New Panvel home interiors
+        </p>
+      </div>
+
+      <span class="d-md-none text-muted d-block text-center small mb-4" style="font-size: 0.8rem; letter-spacing: 0.5px; color: #888888 !important;"><i class="fas fa-hand-pointer me-1" style="color: #189ba6 !important;"></i> Swipe horizontally to explore estimates</span>
+
+      <div class="row g-4 justify-content-center" id="homeEstimateGrid">
+        <!-- 1. Full Home -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0" onmouseenter="window.setLsActiveWord && window.setLsActiveWord('Home')">
+          <div class="ls-luxury-card h-100 d-flex flex-column justify-content-between" style="cursor: pointer;">
+            <a href="/calculator/" class="ls-card-link-overlay" aria-label="Full Home Interior Cost Calculator"></a>
+            <div>
+              <div class="ls-card-icon-container">
+                <div class="ls-icon-box">
+                  <svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="34" cy="34" r="28" fill="#E0F2FE"/>
+                    <rect x="12" y="34" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+                    <path d="M12 42H56" stroke="#E2E8F0" stroke-width="1.5"/>
+                    <path d="M34 34V50" stroke="#E2E8F0" stroke-width="1.5"/>
+                    <path d="M16 26C16 23.7909 17.7909 22 20 22H48C50.2091 22 52 23.7909 52 26V34H16V26Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+                    <path d="M18 50V55M50 50V55" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="50" cy="18" r="9" fill="#189ba6"/>
+                    <path d="M46.5 18L49 20.5L53.5 15.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="ls-calc-badge">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 9H11M9 7V11M13 9H17M7 16H11M13 15H17M13 17H17" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="ls-card-heading">Full Home</h3>
+              <p class="ls-card-subtitle">Know the estimate price for your full home interiors</p>
+            </div>
+            <div>
+              <a href="/calculator/" class="ls-pill-btn" style="color: #ffffff !important; text-decoration: none !important;">
+                <span style="color: #ffffff !important; font-weight: 800; letter-spacing: 1.2px;">CALCULATE</span> <i class="fas fa-chevron-right ms-1" style="color: #ffffff !important;"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Kitchen -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100" onmouseenter="window.setLsActiveWord && window.setLsActiveWord('Kitchen')">
+          <div class="ls-luxury-card h-100 d-flex flex-column justify-content-between" style="cursor: pointer;">
+            <a href="/kitchen-calculator/" class="ls-card-link-overlay" aria-label="Modular Kitchen Cost Calculator"></a>
+            <div>
+              <div class="ls-card-icon-container">
+                <div class="ls-icon-box">
+                  <svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="34" cy="34" r="28" fill="#E0F2FE"/>
+                    <rect x="14" y="14" width="40" height="12" rx="2" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+                    <path d="M24 26L28 38H40L44 26" stroke="#1E293B" stroke-width="2"/>
+                    <rect x="14" y="38" width="40" height="16" rx="2" fill="#189ba6" stroke="#1E293B" stroke-width="2.2"/>
+                    <path d="M34 38V54" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <circle cx="24" cy="46" r="1.8" fill="white"/>
+                    <circle cx="44" cy="46" r="1.8" fill="white"/>
+                  </svg>
+                </div>
+                <div class="ls-calc-badge">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 9H11M9 7V11M13 9H17M7 16H11M13 15H17M13 17H17" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="ls-card-heading">Kitchen</h3>
+              <p class="ls-card-subtitle">Get an approximate costing for your modular kitchen</p>
+            </div>
+            <div>
+              <a href="/kitchen-calculator/" class="ls-pill-btn" style="color: #ffffff !important; text-decoration: none !important;">
+                <span style="color: #ffffff !important; font-weight: 800; letter-spacing: 1.2px;">CALCULATE</span> <i class="fas fa-chevron-right ms-1" style="color: #ffffff !important;"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Wardrobe -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200" onmouseenter="window.setLsActiveWord && window.setLsActiveWord('Wardrobe')">
+          <div class="ls-luxury-card h-100 d-flex flex-column justify-content-between" style="cursor: pointer;">
+            <a href="/wardrobe-calculator/" class="ls-card-link-overlay" aria-label="Custom Wardrobe Cost Calculator"></a>
+            <div>
+              <div class="ls-card-icon-container">
+                <div class="ls-icon-box">
+                  <svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="34" cy="34" r="28" fill="#E0F2FE"/>
+                    <rect x="16" y="14" width="36" height="42" rx="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+                    <path d="M34 14V56" stroke="#1E293B" stroke-width="2.2"/>
+                    <rect x="20" y="26" width="28" height="18" fill="#189ba6" stroke="#1E293B" stroke-width="1.8"/>
+                    <path d="M28 35H30M38 35H40" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="ls-calc-badge">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 9H11M9 7V11M13 9H17M7 16H11M13 15H17M13 17H17" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="ls-card-heading">Wardrobe</h3>
+              <p class="ls-card-subtitle">Calculate estimate for loft-integrated sliding or hinged wardrobes</p>
+            </div>
+            <div>
+              <a href="/wardrobe-calculator/" class="ls-pill-btn" style="color: #ffffff !important; text-decoration: none !important;">
+                <span style="color: #ffffff !important; font-weight: 800; letter-spacing: 1.2px;">CALCULATE</span> <i class="fas fa-chevron-right ms-1" style="color: #ffffff !important;"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Completion Gallery Section (Verified Navi Mumbai Handovers) -->
+  <section class="py-5 bg-dark-card border-top border-bottom border-secondary" id="recentCompletionGallery">
+    <div class="container py-5">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-subtitle">Verified Navi Mumbai Handovers</span>
+        <h2 class="section-title text-white font-luxury">Our Recent Completion Gallery</h2>
+        <p class="text-muted max-w-600 mx-auto mt-2">Inspect genuine finished handovers executed across Kopar Khairane, Kharghar, Nerul, Vashi, and Sanpada — the same Kharghar Sector 8 studio and contracting teams serve homeowners across New Panvel.</p>
+      </div>
+      <div class="row g-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="premium-card">
+            <div class="premium-card-img">
+              <img alt="Real Acrylic Modular Kitchen in Koparkhairane" class="img-fluid w-100" loading="lazy" src="/assets/images/modular-kitchen-koparkhairne-siddhivinayak-interior.webp" style="height: 180px; object-fit: cover;" width="1728" height="1090" />
+              <div class="premium-card-overlay">
+                <a class="btn btn-gold btn-sm lightbox-trigger" data-caption="Premium Acrylic Modular Kitchen Handover - Koparkhairane" href="/assets/images/modular-kitchen-koparkhairne-siddhivinayak-interior.webp">View Kitchen</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="premium-card">
+            <div class="premium-card-img">
+              <img alt="Real Living Room Wall Panelling in Kopar Khairane" class="img-fluid w-100" loading="lazy" src="/assets/images/living-room-interior-designer-koparkhairne.webp" style="height: 180px; object-fit: cover;" width="720" height="480" />
+              <div class="premium-card-overlay">
+                <a class="btn btn-gold btn-sm lightbox-trigger" data-caption="Luxury Living Room - Customized TV Panels &amp; Backlighting" href="/assets/images/living-room-interior-designer-koparkhairne.webp">View Living</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="premium-card">
+            <div class="premium-card-img">
+              <img alt="Real Master Bedroom Headboard and Veneer Panelling in Navi Mumbai" class="img-fluid w-100" loading="lazy" src="/assets/images/turnkey-residential-interior-navi-mumbai.webp" style="height: 180px; object-fit: cover;" width="904" height="600" />
+              <div class="premium-card-overlay">
+                <a class="btn btn-gold btn-sm lightbox-trigger" data-caption="Master Bedroom - Warm Veneered Backing &amp; Bed Headboard" href="/assets/images/turnkey-residential-interior-navi-mumbai.webp">View Bedroom</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="premium-card">
+            <div class="premium-card-img">
+              <img alt="Real False Ceiling Linear Track Lighting in Koparkhairane" class="img-fluid w-100" loading="lazy" src="/assets/images/modern-false-ceiling-design-koparkhairne.webp" style="height: 180px; object-fit: cover;" width="1280" height="960" />
+              <div class="premium-card-overlay">
+                <a class="btn btn-gold btn-sm lightbox-trigger" data-caption="Gypsum False Ceiling - Linear Track Lighting &amp; Cove Details" href="/assets/images/modern-false-ceiling-design-koparkhairne.webp">View Ceiling</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="premium-card">
+            <div class="premium-card-img">
+              <img alt="Real Duplex Residence Interior along Palm Beach Road Sanpada" class="img-fluid w-100" loading="lazy" src="/assets/images/IMG_0804.webp" style="height: 180px; object-fit: cover;" width="750" height="500" />
+              <div class="premium-card-overlay">
+                <a class="btn btn-gold btn-sm lightbox-trigger" data-caption="Luxury 4 BHK Duplex Handover - Palm Beach Road, Sanpada" href="/assets/images/IMG_0804.webp">View Kitchen</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="premium-card">
+            <div class="premium-card-img">
+              <img alt="Real Bespoke Residential Living and Wardrobes in Navi Mumbai" class="img-fluid w-100" loading="lazy" src="/assets/images/images (3).webp" style="height: 180px; object-fit: cover;" width="616" height="462" />
+              <div class="premium-card-overlay">
+                <a class="btn btn-gold btn-sm lightbox-trigger" data-caption="Couture Living Concept - Seawoods Grand Central" href="/assets/images/images (3).webp">View Living</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="premium-card">
+            <div class="premium-card-img">
+              <img alt="Real Urban Minimalist Living Room in Sanpada" class="img-fluid w-100" loading="lazy" src="/assets/images/luxury-home-interior-designer-vashi (1).webp" style="height: 180px; object-fit: cover;" width="1536" height="1152" />
+              <div class="premium-card-overlay">
+                <a class="btn btn-gold btn-sm lightbox-trigger" data-caption="Project Titan - Urban Minimalist Living Room, Sanpada" href="/assets/images/luxury-home-interior-designer-vashi (1).webp">View Interior</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-6">
+          <div class="premium-card">
+            <div class="premium-card-img">
+              <img alt="Real Commercial Office Workstations in Navi Mumbai" class="img-fluid w-100" loading="lazy" src="/assets/images/commercial-office-space-designer-navi-mumbai.webp" style="height: 180px; object-fit: cover;" width="1000" height="684" />
+              <div class="premium-card-overlay">
+                <a class="btn btn-gold btn-sm lightbox-trigger" data-caption="Bespoke Executive Office Cabin &amp; Workstations" href="/assets/images/commercial-office-space-designer-navi-mumbai.webp">View Office</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <a class="btn btn-outline-gold px-4 py-3" href="/gallery/">View Full Inspiration Gallery</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIDCO Society Flat Before & After Modernization Blueprint -->
+  <section class="py-5 bg-white border-top border-bottom" id="cidcoTransformationShowcase" style="background-color: #ffffff !important; color: #111111 !important;">
+    <div class="container py-3">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="badge px-3 py-2 text-uppercase fw-bold mb-2" style="background: rgba(24, 155, 166, 0.1); color: #189ba6; font-size: 0.75rem; letter-spacing: 1px;">CIDCO Renovation Engineering</span>
+        <h2 class="font-luxury text-dark h2 mt-2 mb-2" style="color: #111111 !important; font-size: 2rem;">New Panvel CIDCO Flat Modernization: Before &amp; After Framework</h2>
+        <p class="text-secondary mx-auto" style="max-width: 780px; font-size: 0.95rem;">How we resolve aging GI piping, bathroom slab seepage, exposed surface wiring, and cramped masonry counters inside established New Panvel East, New Panvel West, and Khanda Colony society apartments.</p>
+      </div>
+
+      <div class="row g-4 align-items-stretch" data-aos="fade-up">
+        <div class="col-lg-6">
+          <div class="p-4 rounded-4 border h-100 shadow-sm" style="background: #fdf2f2; border-color: #fca5a5 !important;">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="badge bg-danger text-white px-3 py-1 text-uppercase fw-bold" style="font-size: 0.75rem; color: #ffffff !important;">PRE-RENOVATION SOCIETY FLAT ISSUES</span>
+              <span class="text-muted small"><i class="fas fa-exclamation-triangle text-danger me-1"></i> Typical CHS Challenges</span>
+            </div>
+            <div class="mb-3 overflow-hidden rounded-3" style="height: 240px;">
+              <img src="/assets/images/3bhk/living-room-3bhk-interior-design-with-brick-wall-cladding.webp" alt="Representative living room brick-wall condition prior to modern flat upgrade" loading="lazy" decoding="async" class="w-100 h-100" style="object-fit: cover; filter: grayscale(75%) contrast(88%);" width="940" height="564" />
+            </div>
+            <h3 class="h6 fw-bold text-danger mb-2" style="font-size: 1.05rem;">Common Structural Pain Points in New Panvel CHS Blocks:</h3>
+            <ul class="small text-secondary ps-3 mb-0" style="line-height: 1.7;">
+              <li><strong>Corroded GI Supply Lines:</strong> Low water pressure and hidden pipe dampness behind kitchen &amp; bathroom walls.</li>
+              <li><strong>Bathroom Slab Seepage:</strong> Failed older waterproofing causing ceiling plaster flaking in lower flats.</li>
+              <li><strong>Cramped Kitchen Mason Slabs:</strong> Dark granite platforms limiting trolley storage and chimney venting.</li>
+              <li><strong>Warped Commercial Boards:</strong> Unsealed MDF/chipboard swelling near Panvel Creek &amp; utility balconies.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="p-4 rounded-4 border h-100 shadow-sm" style="background: #f0fdfa; border-color: #189ba6 !important;">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="badge bg-success text-white px-3 py-1 text-uppercase fw-bold" style="font-size: 0.75rem; background-color: #0f766e !important; color: #ffffff !important;">TURNKEY MODERNIZATION STANDARD</span>
+              <span class="text-teal small fw-bold" style="color: #0f766e !important;"><i class="fas fa-check-circle me-1"></i> 50–65 Working Days Civil+Modular</span>
+            </div>
+            <div class="mb-3 overflow-hidden rounded-3" style="height: 240px;">
+              <img src="/assets/images/contemporary-3bhk-flat-kopar-khairane/img1.webp" alt="Modernized turnkey Navi Mumbai apartment interior executed by Siddhivinayak Designers" loading="lazy" decoding="async" class="w-100 h-100" style="object-fit: cover;" width="1920" height="1280" />
+            </div>
+            <h3 class="h6 fw-bold text-dark mb-2" style="font-size: 1.05rem; color: #0f766e !important;">Siddhivinayak Turnkey Upgrade Protocol:</h3>
+            <ul class="small text-secondary ps-3 mb-0" style="line-height: 1.7;">
+              <li><strong>CPVC Re-Piping &amp; Ponding Test:</strong> Full Ashirvad/Astral piping replacement with 48-hour waterproof slab testing.</li>
+              <li><strong>BWR / IS:710 BWP Marine Cabinetry:</strong> Factory edge-banded wet-zone carcasses paired with SS 304 hardware.</li>
+              <li><strong>Concealed Load-Balanced Wiring:</strong> Fire-retardant copper circuiting with split AC/geyser MCB protection.</li>
+              <li><strong>Overhead Loft Optimization:</strong> Floor-to-ceiling wardrobes maximizing luggage storage above doors &amp; beams.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -221,69 +938,19 @@ const bodyContent = `<style>
     </div>
   </section>
 
-  <!-- Representative New Panvel Renovation & Modular Showcases -->
-  <section class="py-5 bg-light border-bottom" id="npCivilSection">
-    <div class="container py-3">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-        <div>
-          <span class="badge px-3 py-2 text-uppercase fw-bold mb-2" style="background: #e8f5e9; color: #2e7d32;">CIDCO Society &amp; Modern Flat Solutions</span>
-          <h2 class="font-luxury h2 text-dark fw-bold mb-1">Representative New Panvel Design &amp; Renovation Concepts</h2>
-          <p class="small text-secondary mb-0">Representative architectural concepts aligned with New Panvel 1BHK, 2BHK, 3BHK, and row-house floor plans (real Navi Mumbai handover photos are linked in our main Gallery).</p>
-        </div>
-        <a href="/gallery/2bhk-flat-renovation-in-new-panvel/" class="btn btn-sm fw-bold px-3 py-2 text-white rounded-pill" style="background: #189ba6;">View 2BHK Renovation Concept &rarr;</a>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card h-100 border rounded-4 overflow-hidden shadow-sm bg-white">
-            <img src="/assets/images/modular-kitchen/aqua-dream-l-shaped-modular-kitchen.webp" alt="Representative BWR/BWP Marine Ply L-Shape Modular Kitchen Concept for New Panvel" class="w-100" width="940" height="564" loading="lazy" decoding="async" style="height: 210px; object-fit: cover;" />
-            <div class="p-4">
-              <span class="badge mb-2" style="background: rgba(24,155,166,0.12); color: #189ba6;">Modular Kitchen &amp; Dry Balcony</span>
-              <h3 class="h6 fw-bold text-dark">Parallel &amp; L-Shape Kitchens</h3>
-              <p class="small text-secondary mb-3">Granite/quartz counters, BWR or IS:710 BWP Marine Ply near sinks, SS 304 baskets, magic corners &amp; tall microwave/pantry towers.</p>
-              <a href="/modular-kitchens/" class="small fw-bold text-decoration-none" style="color: #189ba6;">Browse Kitchen Catalog &rarr;</a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card h-100 border rounded-4 overflow-hidden shadow-sm bg-white">
-            <img src="/assets/images/wardrobe/wardrobe-with-attached-study-cum-dressing-unit.webp" alt="Representative Space-Saving Wardrobe with Study and Loft for New Panvel" class="w-100" width="940" height="564" loading="lazy" decoding="async" style="height: 210px; object-fit: cover;" />
-            <div class="p-4">
-              <span class="badge mb-2" style="background: rgba(24,155,166,0.12); color: #189ba6;">Wardrobes &amp; Lofts</span>
-              <h3 class="h6 fw-bold text-dark">Floor-to-Ceiling Wardrobes &amp; Hydraulic Beds</h3>
-              <p class="small text-secondary mb-3">Sliding or hinged wardrobes with overhead lofts, dresser-cum-study niches, and box hydraulic storage for compact CHS bedrooms.</p>
-              <a href="/bedroom-wardrobes/" class="small fw-bold text-decoration-none" style="color: #189ba6;">Explore Wardrobes &rarr;</a>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card h-100 border rounded-4 overflow-hidden shadow-sm bg-white">
-            <img src="/assets/images/living-room/arched-partition-modern-living-room-design-tv-unit.webp" alt="Representative Living Room Wall Panelling & False Ceiling Concept for New Panvel" class="w-100" width="940" height="564" loading="lazy" decoding="async" style="height: 210px; object-fit: cover;" />
-            <div class="p-4">
-              <span class="badge mb-2" style="background: rgba(24,155,166,0.12); color: #189ba6;">Civil, Ceiling &amp; Wall Panelling</span>
-              <h3 class="h6 fw-bold text-dark">Gypsum Ceilings, Wall Panelling &amp; Turnkey Overhaul</h3>
-              <p class="small text-secondary mb-3">CPVC plumbing retrofits, multi-coat bathroom waterproofing, 12.5mm Saint-Gobain Gyproc ceilings with profile LEDs &amp; fluted TV consoles.</p>
-              <a href="/false-ceiling/" class="small fw-bold text-decoration-none" style="color: #189ba6;">See Ceiling &amp; Lighting Specs &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Clear Pricing Separation: Woodwork-Only vs Turnkey Civil + Modular Execution -->
-  <section class="py-5 bg-white border-bottom" id="npGuide">
+  <section class="py-5 bg-light border-bottom" id="npGuide">
     <div class="container py-3">
       <h2 class="h3 font-luxury text-dark fw-bold mb-3">Woodwork-Only vs Complete Turnkey Civil &amp; Interior Pricing in New Panvel</h2>
       <p class="text-secondary mb-4">Unlike bare-shell highway towers, older CIDCO society flats in New Panvel East, West, and Khanda Colony often need plumbing/waterproofing repairs alongside cabinetry. We separate woodwork and civil line items transparently so you only pay for what your flat requires.</p>
 
-      <div class="table-responsive rounded-4 border shadow-sm mb-4">
+      <div class="table-responsive rounded-4 border shadow-sm mb-4 bg-white">
         <table class="table table-bordered mb-0 align-middle">
           <thead style="background: #0f172a; color: #ffffff;">
             <tr>
-              <th class="py-3 px-4 text-white">Scope Parameter</th>
-              <th class="py-3 px-4 text-white" style="background: #134e4a;">Older CIDCO CHS Full Turnkey Renovation</th>
-              <th class="py-3 px-4 text-white">New Flat Woodwork-Only / Modular Upgrade</th>
+              <th class="py-3 px-4 text-white" style="color: #ffffff !important;">Scope Parameter</th>
+              <th class="py-3 px-4 text-white" style="background: #134e4a; color: #ffffff !important;">Older CIDCO CHS Full Turnkey Renovation</th>
+              <th class="py-3 px-4 text-white" style="color: #ffffff !important;">New Flat Woodwork-Only / Modular Upgrade</th>
             </tr>
           </thead>
           <tbody class="small">
@@ -314,19 +981,19 @@ const bodyContent = `<style>
       <!-- Measurement Basis, Inclusions & Exclusions -->
       <div class="row g-3 mb-4">
         <div class="col-md-4">
-          <div class="p-3 rounded-3 border bg-light h-100 small">
+          <div class="p-3 rounded-3 border bg-white h-100 small shadow-sm">
             <h3 class="h6 fw-bold text-dark mb-2"><i class="fas fa-ruler-combined text-teal me-2" style="color: #189ba6;"></i> Measurement Basis</h3>
             <p class="text-secondary mb-0">Per-sq.ft tier rates (<strong>₹950</strong>, <strong>₹1,600</strong>, <strong>₹2,800</strong>) serve as carpet-area planning baselines in our calculator. Final contracts bill exact modular elevation sq.ft and civil area measured by laser on site.</p>
           </div>
         </div>
         <div class="col-md-4">
-          <div class="p-3 rounded-3 border bg-light h-100 small">
+          <div class="p-3 rounded-3 border bg-white h-100 small shadow-sm">
             <h3 class="h6 fw-bold text-dark mb-2"><i class="fas fa-check-double text-teal me-2" style="color: #189ba6;"></i> Included in Turnkey BOQ</h3>
             <p class="text-secondary mb-0">2D/3D layout drawings, factory/in-house carpentry, transport, installation, specified hinges/channels, Gyproc ceiling framing &amp; putty-primer-paint coats where contracted.</p>
           </div>
         </div>
         <div class="col-md-4">
-          <div class="p-3 rounded-3 border bg-light h-100 small">
+          <div class="p-3 rounded-3 border bg-white h-100 small shadow-sm">
             <h3 class="h6 fw-bold text-dark mb-2"><i class="fas fa-exclamation-circle text-teal me-2" style="color: #189ba6;"></i> Standard Exclusions</h3>
             <p class="text-secondary mb-0">Kitchen appliances (hob, chimney, built-in oven), loose furniture (sofas, mattresses, dining chairs), chandeliers, bathroom CP/sanitaryware fixtures, and society refundable deposits unless explicitly added to BOQ.</p>
           </div>
@@ -334,7 +1001,7 @@ const bodyContent = `<style>
       </div>
 
       <!-- Contextual Navi Mumbai Service Connections -->
-      <div class="p-4 rounded-4 border bg-light d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="p-4 rounded-4 border bg-white d-flex flex-wrap justify-content-between align-items-center gap-3 shadow-sm">
         <div>
           <h3 class="h5 fw-bold text-dark mb-1">Explore Room Catalogues &amp; Related Panvel Guides</h3>
           <p class="small text-secondary mb-0">Plan every space cleanly before finalizing your itemized New Panvel BOQ.</p>
@@ -344,7 +1011,66 @@ const bodyContent = `<style>
           <a href="/living-room/" class="btn btn-sm btn-outline-dark rounded-pill">Living Room &amp; TV Walls</a>
           <a href="/pricing/" class="btn btn-sm btn-outline-dark rounded-pill">Pricing &amp; Packages</a>
           <a href="/blog/panvel-2bhk-3bhk-interior-cost-breakdown-2026/" class="btn btn-sm btn-outline-dark rounded-pill">Panvel 2026 Cost Guide</a>
-          <a href="/cities/interior-designers-navi-mumbai/panvel/" class="btn btn-sm fw-bold text-white rounded-pill" style="background: #189ba6;">Panvel Mega-Townships Hub</a>
+          <a href="/cities/interior-designers-navi-mumbai/panvel/" class="btn btn-sm fw-bold text-white rounded-pill" style="background: #189ba6; color: #ffffff !important;">Panvel Mega-Townships Hub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Interior Guides Section (Matches Other City Pages) -->
+  <section class="py-5 bg-white border-bottom" id="trending-designs-section">
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+        <div>
+          <h2 class="h2 text-dark font-luxury fw-bold mb-2" style="color: #062639 !important; font-size: 2.1rem; font-family: 'Playfair Display', serif;">Stay updated with New Panvel renovation &amp; material guides!</h2>
+          <p class="text-secondary mb-0" style="color: #666666 !important; font-size: 1.05rem;">Technical breakdowns covering plywood grades, turnkey budgets, and contractor comparisons</p>
+        </div>
+        <div>
+          <a href="/blog/" class="text-teal fw-bold text-decoration-none" style="color: #189ba6 !important; font-size: 1.05rem;">See more <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+
+      <div class="row g-4 trending-scroll-row">
+        <div class="col-md-4 trending-scroll-col" data-aos="fade-up" data-aos-delay="0">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;">
+            <a href="/blog/is-710-marine-plywood-vs-bwp-bwr-hdhmr-guide/" class="text-decoration-none text-dark">
+              <div style="overflow: hidden; height: 230px;">
+                <img src="/assets/images/2bhk/living-cum-dining-room-design-in-2bhk-home.webp" alt="IS:710 Marine Plywood vs BWR vs HDHMR Guide for New Panvel Homes" loading="lazy" decoding="async" class="w-100 h-100" style="object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" width="940" height="564" />
+              </div>
+              <div class="p-3">
+                <h3 class="h6 fw-bold mb-2 text-dark" style="color: #062639 !important; font-size: 1.1rem; line-height: 1.4; font-family: 'Open Sans', sans-serif;">IS:710 BWP Marine Ply vs BWR &amp; HDHMR: Wet-Zone Guide</h3>
+                <span class="text-muted small" style="color: #888888 !important; font-size: 0.8rem;">Siddhivinayak Team | Material Spec Guide</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-4 trending-scroll-col" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;">
+            <a href="/blog/panvel-2bhk-3bhk-interior-cost-breakdown-2026/" class="text-decoration-none text-dark">
+              <div style="overflow: hidden; height: 230px;">
+                <img src="/assets/images/dining-room/dining-room-interior-design-with-wooden-dining-table-two-chairs-and-bench.webp" alt="1BHK 2BHK 3BHK Flat Interior Design Costs New Panvel 2026" loading="lazy" decoding="async" class="w-100 h-100" style="object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" width="940" height="564" />
+              </div>
+              <div class="p-3">
+                <h3 class="h6 fw-bold mb-2 text-dark" style="color: #062639 !important; font-size: 1.1rem; line-height: 1.4; font-family: 'Open Sans', sans-serif;">1BHK/2BHK/3BHK Cost Breakdown for Panvel &amp; New Panvel (2026)</h3>
+                <span class="text-muted small" style="color: #888888 !important; font-size: 0.8rem;">Siddhivinayak Team | 11 Min Read</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-md-4 trending-scroll-col" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden bg-white" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;">
+            <a href="/blog/modular-vs-carpenter-navi-mumbai/" class="text-decoration-none text-dark">
+              <div style="overflow: hidden; height: 230px;">
+                <img src="/assets/images/modular-kitchen/kitchen-with-foldable-breakfast-table-and-yellow-chairs.webp" alt="Turnkey Modular Studio vs Local Carpenter Comparison Navi Mumbai" loading="lazy" decoding="async" class="w-100 h-100" style="object-fit: cover; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" width="940" height="564" />
+              </div>
+              <div class="p-3">
+                <h3 class="h6 fw-bold mb-2 text-dark" style="color: #062639 !important; font-size: 1.1rem; line-height: 1.4; font-family: 'Open Sans', sans-serif;">Factory Modular &amp; Turnkey vs Freelance Carpenter in Navi Mumbai</h3>
+                <span class="text-muted small" style="color: #888888 !important; font-size: 0.8rem;">Siddhivinayak Team | Homeowner Checklist</span>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -385,7 +1111,7 @@ const bodyContent = `<style>
               <p class="small text-secondary mb-3">Completed a flat renovation or modular project in New Panvel? Genuine homeowner feedback is published on Google Maps upon flat handover.</p>
             </div>
             <div class="border-top pt-3 d-flex flex-wrap gap-2">
-              <a href="https://maps.google.com/?cid=12304627607671452370" target="_blank" rel="noopener" class="btn btn-sm fw-bold text-white px-3" style="background: #189ba6; border-radius: 50px;"><i class="fab fa-google me-1"></i> Kharghar Google Profile</a>
+              <a href="https://maps.google.com/?cid=12304627607671452370" target="_blank" rel="noopener" class="btn btn-sm fw-bold text-white px-3" style="background: #189ba6; border-radius: 50px; color: #ffffff !important;"><i class="fab fa-google me-1"></i> Kharghar Google Profile</a>
               <a href="https://maps.google.com/?cid=6911458856073113523" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark px-3" style="border-radius: 50px;">HQ Profile</a>
             </div>
           </div>
@@ -407,8 +1133,8 @@ const bodyContent = `<style>
         <iframe title="Siddhivinayak Designer Interiors - Kharghar Sector 8 Experience Centre serving New Panvel" src="https://maps.google.com/maps?q=Shree+Shantiniketan+CHS+Shop+14+Sector+8+Kharghar+Navi+Mumbai+410210&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <div class="d-flex flex-wrap justify-content-center gap-2">
-        <a href="https://maps.google.com/?cid=12304627607671452370" target="_blank" rel="noopener" class="btn btn-sm btn-primary rounded-pill px-4 fw-bold" style="background: #189ba6; border-color: #189ba6;"><i class="fas fa-directions me-1"></i> Directions to Kharghar Studio</a>
-        <a href="tel:+918369297174" class="btn btn-sm btn-outline-light rounded-pill px-4" data-cta-name="map_call_new_panvel" data-cta-location="new_panvel_map"><i class="fas fa-phone-alt me-1"></i> Call +91 83692 97174</a>
+        <a href="https://maps.google.com/?cid=12304627607671452370" target="_blank" rel="noopener" class="btn btn-sm btn-primary rounded-pill px-4 fw-bold" style="background: #189ba6; border-color: #189ba6; color: #ffffff !important;"><i class="fas fa-directions me-1"></i> Directions to Kharghar Studio</a>
+        <a href="tel:+918369297174" class="btn btn-sm btn-outline-dark rounded-pill px-4" data-cta-name="map_call_new_panvel" data-cta-location="new_panvel_map"><i class="fas fa-phone-alt me-1"></i> Call +91 83692 97174</a>
       </div>
     </div>
   </section>
@@ -462,15 +1188,15 @@ const bodyContent = `<style>
   </section>
 
   <!-- Conversion CTA Banner -->
-  <section class="py-5 text-center text-white" style="background: linear-gradient(135deg, #189ba6 0%, #0d6e77 100%);">
+  <section class="py-5 text-center text-white" id="npBottomCta" style="background: linear-gradient(135deg, #189ba6 0%, #0d6e77 100%);">
     <div class="container py-2">
       <h2 class="h2 font-luxury fw-bold mb-2 text-white" style="color: #ffffff !important;">Planning a Flat Interior or Renovation in New Panvel?</h2>
       <p class="mb-4 mx-auto" style="max-width: 680px; color: #f8fafc !important;">Schedule a free site measurement and itemized BOQ consultation tailored to your New Panvel apartment layout.</p>
       <div class="d-flex flex-wrap justify-content-center gap-3">
-        <a href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I%20would%20like%20a%20free%20consultation%20for%20my%20New%20Panvel%20flat" target="_blank" rel="noopener" class="btn btn-dark btn-lg px-4 fw-bold rounded-pill" data-cta-name="bottom_whatsapp_new_panvel" data-cta-location="new_panvel_bottom_cta">
+        <a href="https://wa.me/918369297174?text=Hi%20Siddhivinayak%20Designers,%20I%20would%20like%20a%20free%20consultation%20for%20my%20New%20Panvel%20flat" target="_blank" rel="noopener" class="btn btn-dark btn-lg px-4 fw-bold rounded-pill" style="background: #0f172a !important; color: #ffffff !important; border: none;" data-cta-name="bottom_whatsapp_new_panvel" data-cta-location="new_panvel_bottom_cta">
           <i class="fab fa-whatsapp me-2"></i>Chat on WhatsApp
         </a>
-        <a href="tel:+918369297174" class="btn btn-light btn-lg px-4 fw-bold rounded-pill text-dark" data-cta-name="bottom_call_new_panvel" data-cta-location="new_panvel_bottom_cta">
+        <a href="tel:+918369297174" class="btn btn-light btn-lg px-4 fw-bold rounded-pill text-dark" style="background: #ffffff !important; color: #0f172a !important; border: none;" data-cta-name="bottom_call_new_panvel" data-cta-location="new_panvel_bottom_cta">
           <i class="fas fa-phone-alt me-2"></i>+91 83692 97174
         </a>
       </div>
@@ -490,6 +1216,493 @@ const bodyContent = `<style>
   <link rel="preload" as="image" href="/assets/images/hero_bg.webp" fetchpriority="high" slot="head" />
   <Fragment set:html={bodyContent} />
 </Layout>
+
+<style is:global>
+  html, body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+  .bg-dark, .bg-dark-card, .bg-dark-contrast, .bg-dark-gradient {
+    background-color: #f3f6f8 !important;
+    color: #000000 !important;
+  }
+  h1, h2, h3, h4, h5, h6, .section-title, .display-4, .display-6 {
+    color: #000000 !important;
+  }
+  .text-gold, .text-gold * {
+    color: #189ba6 !important;
+  }
+  .btn-gold, .btn-primary {
+    background-color: #189ba6 !important;
+    border-color: #189ba6 !important;
+    color: #ffffff !important;
+  }
+  .btn-gold:hover, .btn-primary:hover {
+    background-color: #127c85 !important;
+    border-color: #127c85 !important;
+    color: #ffffff !important;
+  }
+  .btn-outline-gold {
+    color: #189ba6 !important;
+    border-color: #189ba6 !important;
+  }
+  .btn-outline-gold:hover {
+    background-color: #189ba6 !important;
+    color: #ffffff !important;
+  }
+  .bg-dark h1, .bg-dark h2, .bg-dark h3, .bg-dark-card h1, .bg-dark-card h2, .bg-dark-card h3 {
+    color: #111827 !important;
+  }
+  .bg-dark p, .bg-dark-card p {
+    color: #444444 !important;
+  }
+  .bg-dark .text-muted, .bg-dark-card .text-muted {
+    color: #4b5563 !important;
+  }
+  footer, footer *, footer p, footer span, footer li, footer div, footer small, footer .text-muted {
+    color: #ffffff !important;
+  }
+  footer p, footer span, footer li, footer div, footer small, footer .text-muted, footer a {
+    color: #d1cfc9 !important;
+  }
+  footer a:hover {
+    color: #ffffff !important;
+  }
+  @media (max-width: 767px) {
+    #homeDesignGrid, #homeEstimateGrid {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      scroll-snap-type: x mandatory !important;
+      padding-bottom: 22px !important;
+      padding-left: 15px !important;
+      padding-right: 15px !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+    }
+    #homeDesignGrid > div, #homeEstimateGrid > div {
+      flex: 0 0 85% !important;
+      max-width: 85% !important;
+      scroll-snap-align: center !important;
+    }
+    #homeDesignGrid::-webkit-scrollbar, #homeEstimateGrid::-webkit-scrollbar {
+      display: none !important;
+    }
+  }
+  @media (max-width: 768px) {
+    .trending-scroll-row {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      padding-bottom: 15px !important;
+      scroll-snap-type: x mandatory;
+      gap: 15px;
+    }
+    .trending-scroll-col {
+      flex: 0 0 85% !important;
+      max-width: 85% !important;
+      scroll-snap-align: start;
+    }
+  }
+</style>
+
+<style is:global>
+  .delivered-section {
+    background-color: #f8f9fa !important;
+    padding: 60px 0 !important;
+    position: relative;
+  }
+  .delivered-header {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+  }
+  .badge-pill-green {
+    background-color: #e8f5e9 !important;
+    color: #2e7d32 !important;
+    border-radius: 50px !important;
+    padding: 6px 16px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    display: inline-block;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .delivered-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    margin-top: 30px;
+  }
+  .delivered-carousel-container {
+    display: flex !important;
+    gap: 20px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    scrollbar-width: none !important;
+    padding: 10px 0 !important;
+  }
+  .delivered-carousel-container::-webkit-scrollbar {
+    display: none !important;
+  }
+  .delivered-card {
+    width: 380px !important;
+    height: auto !important;
+    min-height: 560px !important;
+    flex-shrink: 0 !important;
+    scroll-snap-align: start !important;
+    background-color: #ffffff !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border: 1px solid #e5e8eb !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    text-decoration: none !important;
+  }
+  .delivered-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08) !important;
+  }
+  .delivered-card-link-wrapper {
+    text-decoration: none !important;
+    color: inherit !important;
+    display: block;
+  }
+  .delivered-card-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 280px !important;
+    overflow: hidden;
+  }
+  .delivered-card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .delivered-card:hover .delivered-card-img-wrapper img {
+    transform: scale(1.05);
+  }
+  .delivered-card-photo-count {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #333;
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-family: 'Open Sans', sans-serif;
+  }
+  .delivered-card-info {
+    padding: 20px !important;
+    text-align: left !important;
+  }
+  .delivered-card-title {
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    color: #212529 !important;
+    margin-bottom: 4px !important;
+    line-height: 1.4 !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .delivered-card-subtitle {
+    font-size: 0.85rem !important;
+    color: #6c757d !important;
+    margin-bottom: 0 !important;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .card-divider {
+    margin: 15px 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #e5e8eb !important;
+    opacity: 1 !important;
+  }
+  .delivered-card-specs {
+    display: flex !important;
+    gap: 12px !important;
+    text-align: left !important;
+  }
+  .spec-col {
+    display: flex;
+    flex-direction: column;
+  }
+  .spec-label {
+    font-size: 0.72rem !important;
+    color: #8c949a !important;
+    margin-bottom: 4px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 600 !important;
+  }
+  .spec-val {
+    font-size: 0.82rem !important;
+    color: #212529 !important;
+    font-weight: bold !important;
+    line-height: 1.3 !important;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .border-start-custom {
+    border-left: 1px solid #e5e8eb !important;
+    padding-left: 12px !important;
+  }
+  .delivered-card-cta {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    padding: 14px 0 !important;
+    background-color: #189ba6 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    border: none !important;
+    transition: background-color 0.2s ease !important;
+    font-size: 0.92rem !important;
+    margin-top: auto !important;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .delivered-card-cta:hover {
+    background-color: #127c85 !important;
+    color: #ffffff !important;
+  }
+  @media (max-width: 767px) {
+    .delivered-card {
+      width: 300px !important;
+      min-height: auto !important;
+      border-radius: 12px !important;
+    }
+    .delivered-card-img-wrapper {
+      height: 230px !important;
+    }
+    .delivered-card-info {
+      padding: 14px !important;
+    }
+    .delivered-card-title {
+      font-size: 0.95rem !important;
+      margin-bottom: 2px !important;
+    }
+    .delivered-card-subtitle {
+      font-size: 0.78rem !important;
+    }
+    .card-divider {
+      margin: 10px 0 !important;
+    }
+    .delivered-card-specs {
+      gap: 6px !important;
+    }
+    .spec-label {
+      font-size: 0.65rem !important;
+    }
+    .spec-val {
+      font-size: 0.72rem !important;
+    }
+    .border-start-custom {
+      padding-left: 8px !important;
+    }
+    .delivered-card-cta {
+      padding: 10px 0 !important;
+      font-size: 0.85rem !important;
+    }
+  }
+</style>
+
+<style is:global>
+  .livspace-estimate-section {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+  .ls-luxury-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 20px !important;
+    padding: 2rem 1.75rem !important;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px -2px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    position: relative;
+  }
+  .ls-luxury-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(24, 155, 166, 0.4), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .ls-luxury-card:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 25px 45px -10px rgba(24, 155, 166, 0.18), 0 12px 24px -5px rgba(0, 0, 0, 0.04) !important;
+  }
+  .ls-luxury-card:hover::after {
+    opacity: 1;
+  }
+  .ls-card-icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+  }
+  .ls-icon-box {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ls-calc-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8), 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+  .ls-luxury-card:hover .ls-calc-badge {
+    transform: rotate(15deg) scale(1.05);
+    background: #e2e8f0;
+  }
+  .ls-card-heading {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a !important;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.3px;
+  }
+  .ls-card-subtitle {
+    font-size: 0.92rem;
+    color: #64748b !important;
+    line-height: 1.55;
+    min-height: 46px;
+    font-weight: 400;
+    margin-bottom: 2rem;
+  }
+  .ls-pill-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: linear-gradient(135deg, #189ba6 0%, #0d6e77 100%) !important;
+    color: #ffffff !important;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 0.85rem 1.75rem;
+    border-radius: 50px;
+    text-decoration: none;
+    border: none;
+    box-shadow: 0 8px 20px rgba(24, 155, 166, 0.28);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  .ls-highlight-text {
+    background: linear-gradient(135deg, #189ba6 0%, #0d6e77 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    display: inline-block;
+    transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .ls-card-link-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    cursor: pointer;
+  }
+  #glimpseSection, #deliveredSection, #designsShowcase, #livspaceEstimateSection, #recentCompletionGallery, #cidcoTransformationShowcase, #npSectorGrid, #npGuide, #trending-designs-section, #npReviews, #npFaq {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 650px;
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    var words = ["Wardrobe", "Kitchen", "Home"];
+    var idx = 0;
+    var isAnimating = false;
+
+    window.setLsActiveWord = function(w) {
+      var el = document.getElementById("lsDynamicWord");
+      if (!el || el.textContent === w || isAnimating) return;
+      isAnimating = true;
+      el.style.opacity = "0";
+      el.style.transform = "translateY(-8px)";
+      setTimeout(function() {
+        el.textContent = w;
+        el.style.transform = "translateY(8px)";
+        setTimeout(function() {
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
+          setTimeout(function() { isAnimating = false; }, 450);
+        }, 40);
+      }, 280);
+    };
+
+    document.addEventListener("DOMContentLoaded", function() {
+      if (typeof AOS !== 'undefined') {
+        AOS.init({ duration: 800, once: true });
+      }
+      setInterval(function() {
+        idx = (idx + 1) % words.length;
+        window.setLsActiveWord(words[idx]);
+      }, 4800);
+
+      function wireCarousel(carouselId, prevId, nextId, cardSelector) {
+        var carousel = document.getElementById(carouselId);
+        var prevBtn = document.getElementById(prevId);
+        var nextBtn = document.getElementById(nextId);
+        if (!carousel || !prevBtn || !nextBtn) return;
+
+        prevBtn.addEventListener('click', function() {
+          var card = carousel.querySelector(cardSelector);
+          if (!card) return;
+          carousel.scrollBy({ left: -(card.offsetWidth + 20) * 2, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', function() {
+          var card = carousel.querySelector(cardSelector);
+          if (!card) return;
+          carousel.scrollBy({ left: (card.offsetWidth + 20) * 2, behavior: 'smooth' });
+        });
+        var toggleArrows = function() {
+          var maxScroll = carousel.scrollWidth - carousel.clientWidth;
+          prevBtn.style.opacity = carousel.scrollLeft <= 5 ? '0.3' : '1';
+          prevBtn.style.pointerEvents = carousel.scrollLeft <= 5 ? 'none' : 'auto';
+          nextBtn.style.opacity = carousel.scrollLeft >= maxScroll - 5 ? '0.3' : '1';
+          nextBtn.style.pointerEvents = carousel.scrollLeft >= maxScroll - 5 ? 'none' : 'auto';
+        };
+        carousel.addEventListener('scroll', toggleArrows);
+        window.addEventListener('resize', toggleArrows);
+        setTimeout(toggleArrows, 500);
+      }
+
+      wireCarousel('glimpseCarousel', 'glimpsePrevBtn', 'glimpseNextBtn', '.glimpse-card');
+      wireCarousel('deliveredCarousel', 'deliveredPrevBtn', 'deliveredNextBtn', '.delivered-card');
+    });
+  })();
+</script>
 
 <script is:inline>
   (function hydrateNewPanvelVideo() {

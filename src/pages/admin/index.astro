@@ -1,0 +1,988 @@
+---
+import { CHAT_DB_CONFIG } from '../../data/chatDbConfig.js';
+
+const supabaseOrigin = CHAT_DB_CONFIG.supabaseUrl
+  ? new URL(CHAT_DB_CONFIG.supabaseUrl).origin
+  : '';
+const devWs = import.meta.env.DEV ? ' ws://localhost:4321 ws://127.0.0.1:4321' : '';
+const cspPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  `connect-src 'self'${supabaseOrigin ? ' ' + supabaseOrigin : ''}${devWs}`,
+  "form-action 'none'",
+  "base-uri 'self'",
+].join('; ');
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Lead Portal | Siddhivinayak Designers</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content={cspPolicy} />
+  <link rel="icon" href="/assets/images/logo_icon.webp" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #189ba6;
+      --accent-hover: #127c85;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: radial-gradient(circle at top right, #0f2936 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Login Gate */
+    .auth-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-row img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(24, 155, 166, 0.5);
+      background: #ffffff;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .security-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #5eead4;
+      background: rgba(24, 155, 166, 0.14);
+      border: 1px solid rgba(24, 155, 166, 0.35);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s, opacity 0.2s;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      font-size: 0.82rem;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .alert {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    .auth-foot {
+      margin-top: 16px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Dashboard */
+    .dash-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 18px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-chip {
+      font-size: 0.78rem;
+      color: #5eead4;
+      background: rgba(24, 155, 166, 0.12);
+      border: 1px solid rgba(24, 155, 166, 0.3);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filters-bar input,
+    .filters-bar select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .filters-bar input {
+      flex: 1 1 260px;
+    }
+
+    .filters-bar input:focus,
+    .filters-bar select:focus {
+      border-color: var(--accent);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.8);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+      font-size: 0.85rem;
+      vertical-align: top;
+      color: #e2e8f0;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    .lead-name {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .lead-phone {
+      display: inline-block;
+      margin-top: 2px;
+      color: #5eead4;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .lead-phone:hover {
+      text-decoration: underline;
+    }
+
+    .lead-sub {
+      color: var(--muted);
+      font-size: 0.77rem;
+      margin-top: 2px;
+    }
+
+    .status-select {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="adminApp"
+    data-supabase-url={CHAT_DB_CONFIG.supabaseUrl}
+    data-supabase-key={CHAT_DB_CONFIG.supabaseAnonKey}
+    data-supabase-table={CHAT_DB_CONFIG.supabaseTable}
+  >
+    <!-- Login View -->
+    <section id="loginView" class="auth-shell">
+      <div class="auth-card">
+        <div class="brand-row">
+          <img src="/assets/images/logo_icon.webp" alt="Siddhivinayak Designers" width="42" height="42" />
+          <div>
+            <div class="brand-title">Siddhivinayak Admin</div>
+            <div class="brand-sub">Lead Management Portal</div>
+          </div>
+        </div>
+
+        <div class="security-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Supabase Auth + RLS Protected</span>
+        </div>
+
+        <div id="loginAlert" class="alert" hidden></div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="field">
+            <label for="adminEmail">Admin Email</label>
+            <input id="adminEmail" type="email" required autocomplete="username" placeholder="Enter your admin email" />
+          </div>
+          <div class="field">
+            <label for="adminPassword">Password</label>
+            <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+          </div>
+          <button id="loginSubmitBtn" type="submit" class="btn btn-primary">Sign In Securely</button>
+        </form>
+
+        <p class="auth-foot">
+          No passwords are stored in website files. Sessions stay in memory only and lock automatically after 15 minutes of inactivity.
+        </p>
+      </div>
+    </section>
+
+    <!-- Authenticated Dashboard (Hidden until verified) -->
+    <section id="dashboardView" class="dash-shell" hidden>
+      <header class="topbar">
+        <div class="brand-row" style="margin-bottom: 0;">
+          <img src="/assets/images/logo_icon.webp" alt="Siddhivinayak Designers" width="42" height="42" />
+          <div>
+            <div class="brand-title">Website Chat Leads</div>
+            <div class="brand-sub">Verified Supabase PostgreSQL Records</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="adminUserChip" class="user-chip"></span>
+          <button id="refreshBtn" type="button" class="btn btn-ghost">Refresh</button>
+          <button id="exportCsvBtn" type="button" class="btn btn-ghost">Export CSV</button>
+          <button id="logoutBtn" type="button" class="btn btn-ghost">Sign Out</button>
+        </div>
+      </header>
+
+      <div id="dashAlert" class="alert" hidden></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Leads</div>
+          <div id="statTotal" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">New</div>
+          <div id="statNew" class="stat-value" style="color: #38bdf8;">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Contacted</div>
+          <div id="statContacted" class="stat-value" style="color: #fbbf24;">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Booked</div>
+          <div id="statBooked" class="stat-value" style="color: #34d399;">0</div>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <input id="searchInput" type="search" placeholder="Search by name, phone, location, or scope..." />
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="ALL">All Statuses</option>
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="Booked">Booked</option>
+          <option value="Archived">Archived</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date (IST)</th>
+              <th>Client</th>
+              <th>Project &amp; Size</th>
+              <th>Location</th>
+              <th>Source Page</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state" hidden>No leads match your current filter.</div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function initSecureAdminPortal() {
+      // Anti-clickjacking guard: refuse to run inside an iframe
+      if (window.top !== window.self) {
+        document.body.innerHTML = '';
+        return;
+      }
+      var appEl = document.getElementById('adminApp');
+      if (!appEl) return;
+
+      var SUPABASE_URL = String(appEl.getAttribute('data-supabase-url') || '').replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+      var SUPABASE_KEY = String(appEl.getAttribute('data-supabase-key') || '').trim();
+      var LEADS_TABLE = String(appEl.getAttribute('data-supabase-table') || 'chat_leads');
+
+      // Security: Keep access token strictly in closure memory (never localStorage/cookies)
+      var sessionState = {
+        accessToken: null,
+        email: '',
+        idleTimer: null,
+        failedAttempts: 0,
+        lockoutUntil: 0,
+        leads: []
+      };
+
+      var IDLE_TIMEOUT_MS = 15 * 60 * 1000;
+      var ALLOWED_STATUSES = ['New', 'Contacted', 'Booked', 'Archived'];
+
+      var loginView = document.getElementById('loginView');
+      var dashboardView = document.getElementById('dashboardView');
+      var loginForm = document.getElementById('loginForm');
+      var emailInput = document.getElementById('adminEmail');
+      var passwordInput = document.getElementById('adminPassword');
+      var loginSubmitBtn = document.getElementById('loginSubmitBtn');
+      var loginAlert = document.getElementById('loginAlert');
+      var dashAlert = document.getElementById('dashAlert');
+      var adminUserChip = document.getElementById('adminUserChip');
+      var leadsTableBody = document.getElementById('leadsTableBody');
+      var emptyState = document.getElementById('emptyState');
+      var searchInput = document.getElementById('searchInput');
+      var statusFilter = document.getElementById('statusFilter');
+      var refreshBtn = document.getElementById('refreshBtn');
+      var exportCsvBtn = document.getElementById('exportCsvBtn');
+      var logoutBtn = document.getElementById('logoutBtn');
+
+      function showAlert(el, msg) {
+        if (!el) return;
+        if (!msg) {
+          el.textContent = '';
+          el.hidden = true;
+          return;
+        }
+        el.textContent = msg;
+        el.hidden = false;
+      }
+
+      function authHeaders(token) {
+        var h = {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY
+        };
+        if (token) {
+          h['Authorization'] = 'Bearer ' + token;
+        }
+        return h;
+      }
+
+      function clearSession(reasonMessage) {
+        var tokenToRevoke = sessionState.accessToken;
+        sessionState.accessToken = null;
+        sessionState.email = '';
+        sessionState.leads = [];
+        window.clearTimeout(sessionState.idleTimer);
+        if (leadsTableBody) leadsTableBody.innerHTML = '';
+        if (passwordInput) passwordInput.value = '';
+        if (dashboardView) dashboardView.hidden = true;
+        if (loginView) loginView.hidden = false;
+        showAlert(dashAlert, '');
+        if (reasonMessage) showAlert(loginAlert, reasonMessage);
+
+        if (tokenToRevoke && SUPABASE_URL && SUPABASE_KEY) {
+          fetch(SUPABASE_URL + '/auth/v1/logout', {
+            method: 'POST',
+            headers: authHeaders(tokenToRevoke)
+          }).catch(function() {});
+        }
+      }
+
+      function resetIdleTimer() {
+        if (!sessionState.accessToken) return;
+        window.clearTimeout(sessionState.idleTimer);
+        sessionState.idleTimer = window.setTimeout(function() {
+          clearSession('Session locked due to 15 minutes of inactivity.');
+        }, IDLE_TIMEOUT_MS);
+      }
+
+      ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(function(evt) {
+        document.addEventListener(evt, resetIdleTimer, { passive: true });
+      });
+
+      function formatIstDate(isoStr) {
+        if (!isoStr) return '—';
+        try {
+          var d = new Date(isoStr);
+          return d.toLocaleString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (e) {
+          return String(isoStr);
+        }
+      }
+
+      function sanitizePhoneHref(rawPhone) {
+        var digits = String(rawPhone || '').replace(/[^\d+]/g, '');
+        return /^\+?\d{7,15}$/.test(digits) ? 'tel:' + digits : '';
+      }
+
+      function updateStats(leads) {
+        var counts = { New: 0, Contacted: 0, Booked: 0 };
+        for (var i = 0; i < leads.length; i++) {
+          var st = leads[i].status || 'New';
+          if (Object.prototype.hasOwnProperty.call(counts, st)) counts[st]++;
+        }
+        document.getElementById('statTotal').textContent = String(leads.length);
+        document.getElementById('statNew').textContent = String(counts.New);
+        document.getElementById('statContacted').textContent = String(counts.Contacted);
+        document.getElementById('statBooked').textContent = String(counts.Booked);
+      }
+
+      function renderLeads() {
+        if (!leadsTableBody) return;
+        leadsTableBody.innerHTML = '';
+
+        var q = String((searchInput && searchInput.value) || '').trim().toLowerCase();
+        var stFilter = (statusFilter && statusFilter.value) || 'ALL';
+
+        var filtered = sessionState.leads.filter(function(item) {
+          var itemStatus = item.status || 'New';
+          if (stFilter !== 'ALL' && itemStatus !== stFilter) return false;
+          if (!q) return true;
+          var haystack = [
+            item.name,
+            item.phone,
+            item.planning,
+            item.location,
+            item.size,
+            item.tier,
+            item.timeline,
+            item.page_url
+          ].join(' ').toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+
+        emptyState.hidden = filtered.length > 0;
+
+        for (var i = 0; i < filtered.length; i++) {
+          var lead = filtered[i];
+          var tr = document.createElement('tr');
+
+          // 1. Date
+          var tdDate = document.createElement('td');
+          tdDate.textContent = formatIstDate(lead.submitted_at);
+          tr.appendChild(tdDate);
+
+          // 2. Client (textContent only -> XSS safe)
+          var tdClient = document.createElement('td');
+          var nameDiv = document.createElement('div');
+          nameDiv.className = 'lead-name';
+          nameDiv.textContent = lead.name || '—';
+          tdClient.appendChild(nameDiv);
+
+          var telHref = sanitizePhoneHref(lead.phone);
+          if (telHref) {
+            var phoneA = document.createElement('a');
+            phoneA.className = 'lead-phone';
+            phoneA.href = telHref;
+            phoneA.textContent = lead.phone;
+            tdClient.appendChild(phoneA);
+          } else {
+            var phoneSpan = document.createElement('div');
+            phoneSpan.className = 'lead-sub';
+            phoneSpan.textContent = lead.phone || '—';
+            tdClient.appendChild(phoneSpan);
+          }
+          tr.appendChild(tdClient);
+
+          // 3. Project & Size
+          var tdProject = document.createElement('td');
+          var planDiv = document.createElement('div');
+          planDiv.textContent = lead.planning || '—';
+          var sizeDiv = document.createElement('div');
+          sizeDiv.className = 'lead-sub';
+          sizeDiv.textContent = lead.size || '—';
+          tdProject.appendChild(planDiv);
+          tdProject.appendChild(sizeDiv);
+          tr.appendChild(tdProject);
+
+          // 4. Location (plus legacy tier if present)
+          var tdLoc = document.createElement('td');
+          var locDiv = document.createElement('div');
+          locDiv.textContent = lead.location || '—';
+          tdLoc.appendChild(locDiv);
+          if (lead.tier) {
+            var tierDiv = document.createElement('div');
+            tierDiv.className = 'lead-sub';
+            tierDiv.textContent = lead.tier;
+            tdLoc.appendChild(tierDiv);
+          }
+          tr.appendChild(tdLoc);
+
+          // 5. Source Page (plus legacy timeline if present)
+          var tdTime = document.createElement('td');
+          var pageDiv = document.createElement('div');
+          pageDiv.textContent = lead.page_url || '/';
+          tdTime.appendChild(pageDiv);
+          if (lead.timeline) {
+            var timeDiv = document.createElement('div');
+            timeDiv.className = 'lead-sub';
+            timeDiv.textContent = lead.timeline;
+            tdTime.appendChild(timeDiv);
+          }
+          tr.appendChild(tdTime);
+
+          // 6. Status Dropdown
+          var tdStatus = document.createElement('td');
+          var select = document.createElement('select');
+          select.className = 'status-select';
+          var currentStatus = lead.status || 'New';
+          for (var s = 0; s < ALLOWED_STATUSES.length; s++) {
+            var opt = document.createElement('option');
+            opt.value = ALLOWED_STATUSES[s];
+            opt.textContent = ALLOWED_STATUSES[s];
+            if (ALLOWED_STATUSES[s] === currentStatus) opt.selected = true;
+            select.appendChild(opt);
+          }
+          (function(leadId, selEl) {
+            selEl.addEventListener('change', function() {
+              updateLeadStatus(leadId, selEl.value, selEl);
+            });
+          })(lead.id, select);
+          tdStatus.appendChild(select);
+          tr.appendChild(tdStatus);
+
+          // 7. Delete Action
+          var tdAction = document.createElement('td');
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger';
+          delBtn.textContent = 'Delete';
+          (function(leadId, leadName) {
+            delBtn.addEventListener('click', function() {
+              deleteLead(leadId, leadName);
+            });
+          })(lead.id, lead.name);
+          tdAction.appendChild(delBtn);
+          tr.appendChild(tdAction);
+
+          leadsTableBody.appendChild(tr);
+        }
+      }
+
+      async function fetchLeads() {
+        if (!sessionState.accessToken) return;
+        showAlert(dashAlert, '');
+        if (refreshBtn) refreshBtn.disabled = true;
+        try {
+          var res = await fetch(SUPABASE_URL + '/rest/v1/' + encodeURIComponent(LEADS_TABLE) + '?select=*&order=submitted_at.desc', {
+            method: 'GET',
+            headers: authHeaders(sessionState.accessToken)
+          });
+          if (res.status === 401 || res.status === 403) {
+            clearSession('Your session expired or lacks admin authorization.');
+            return;
+          }
+          if (!res.ok) throw new Error('Failed to load leads (HTTP ' + res.status + ')');
+          var rows = await res.json();
+          sessionState.leads = Array.isArray(rows) ? rows : [];
+          updateStats(sessionState.leads);
+          renderLeads();
+        } catch (err) {
+          showAlert(dashAlert, err && err.message ? err.message : 'Unable to fetch leads.');
+        } finally {
+          if (refreshBtn) refreshBtn.disabled = false;
+        }
+      }
+
+      async function updateLeadStatus(id, newStatus, selectEl) {
+        if (!sessionState.accessToken || ALLOWED_STATUSES.indexOf(newStatus) === -1) return;
+        selectEl.disabled = true;
+        try {
+          var res = await fetch(SUPABASE_URL + '/rest/v1/' + encodeURIComponent(LEADS_TABLE) + '?id=eq.' + encodeURIComponent(String(id)), {
+            method: 'PATCH',
+            headers: authHeaders(sessionState.accessToken),
+            body: JSON.stringify({ status: newStatus })
+          });
+          if (res.status === 401 || res.status === 403) {
+            clearSession('Session expired. Please sign in again.');
+            return;
+          }
+          if (!res.ok) throw new Error('Status update failed (HTTP ' + res.status + ')');
+          for (var i = 0; i < sessionState.leads.length; i++) {
+            if (sessionState.leads[i].id === id) {
+              sessionState.leads[i].status = newStatus;
+              break;
+            }
+          }
+          updateStats(sessionState.leads);
+        } catch (err) {
+          showAlert(dashAlert, err && err.message ? err.message : 'Could not update status.');
+          await fetchLeads();
+        } finally {
+          selectEl.disabled = false;
+        }
+      }
+
+      async function deleteLead(id, name) {
+        if (!sessionState.accessToken) return;
+        if (!window.confirm('Delete enquiry from "' + (name || 'this client') + '" permanently?')) return;
+        try {
+          var res = await fetch(SUPABASE_URL + '/rest/v1/' + encodeURIComponent(LEADS_TABLE) + '?id=eq.' + encodeURIComponent(String(id)), {
+            method: 'DELETE',
+            headers: authHeaders(sessionState.accessToken)
+          });
+          if (res.status === 401 || res.status === 403) {
+            clearSession('Session expired. Please sign in again.');
+            return;
+          }
+          if (!res.ok) throw new Error('Delete failed (HTTP ' + res.status + ')');
+          sessionState.leads = sessionState.leads.filter(function(item) {
+            return item.id !== id;
+          });
+          updateStats(sessionState.leads);
+          renderLeads();
+        } catch (err) {
+          showAlert(dashAlert, err && err.message ? err.message : 'Could not delete lead.');
+        }
+      }
+
+      function csvSafeCell(value) {
+        var str = String(value == null ? '' : value);
+        // Prevent CSV / Excel formula injection
+        if (/^[=+\-@\t\r]/.test(str)) {
+          str = "'" + str;
+        }
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+
+      function exportCsv() {
+        var headers = ['ID', 'Submitted At', 'Name', 'Phone', 'Planning', 'Location', 'Size', 'Tier', 'Timeline', 'Status', 'Page URL'];
+        var lines = [headers.map(csvSafeCell).join(',')];
+        for (var i = 0; i < sessionState.leads.length; i++) {
+          var r = sessionState.leads[i];
+          lines.push([
+            r.id,
+            r.submitted_at,
+            r.name,
+            r.phone,
+            r.planning,
+            r.location,
+            r.size,
+            r.tier,
+            r.timeline,
+            r.status || 'New',
+            r.page_url
+          ].map(csvSafeCell).join(','));
+        }
+        var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        var dlUrl = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = 'siddhivinayak-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(dlUrl);
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          showAlert(loginAlert, '');
+
+          if (!SUPABASE_URL || !SUPABASE_KEY) {
+            showAlert(loginAlert, 'Supabase configuration is missing.');
+            return;
+          }
+
+          var now = Date.now();
+          if (now < sessionState.lockoutUntil) {
+            var secsLeft = Math.ceil((sessionState.lockoutUntil - now) / 1000);
+            showAlert(loginAlert, 'Too many failed attempts. Please wait ' + secsLeft + 's.');
+            return;
+          }
+
+          var email = String((emailInput && emailInput.value) || '').trim();
+          var password = String((passwordInput && passwordInput.value) || '');
+          if (!email || !password) return;
+
+          loginSubmitBtn.disabled = true;
+          loginSubmitBtn.textContent = 'Verifying...';
+
+          try {
+            var authRes = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+              method: 'POST',
+              headers: authHeaders(null),
+              body: JSON.stringify({ email: email, password: password })
+            });
+
+            var authData = await authRes.json().catch(function() { return {}; });
+            if (!authRes.ok || !authData.access_token) {
+              sessionState.failedAttempts++;
+              if (sessionState.failedAttempts >= 5) {
+                sessionState.lockoutUntil = Date.now() + 30000;
+                sessionState.failedAttempts = 0;
+              }
+              throw new Error(authData.error_description || authData.msg || 'Invalid email or password.');
+            }
+
+            var token = authData.access_token;
+
+            // Verify explicit membership in public.admin_users via SECURITY DEFINER RPC
+            var adminCheckRes = await fetch(SUPABASE_URL + '/rest/v1/rpc/is_admin', {
+              method: 'POST',
+              headers: authHeaders(token),
+              body: '{}'
+            });
+
+            if (!adminCheckRes.ok) {
+              await fetch(SUPABASE_URL + '/auth/v1/logout', {
+                method: 'POST',
+                headers: authHeaders(token)
+              }).catch(function() {});
+              throw new Error('Admin verification is not configured in Supabase yet (missing is_admin RPC).');
+            }
+
+            var isAdmin = await adminCheckRes.json();
+            if (isAdmin !== true) {
+              await fetch(SUPABASE_URL + '/auth/v1/logout', {
+                method: 'POST',
+                headers: authHeaders(token)
+              }).catch(function() {});
+              throw new Error('Access denied: this account is not authorized as an admin.');
+            }
+
+            sessionState.failedAttempts = 0;
+            sessionState.accessToken = token;
+            sessionState.email = (authData.user && authData.user.email) || email;
+            if (passwordInput) passwordInput.value = '';
+            if (adminUserChip) adminUserChip.textContent = sessionState.email;
+
+            loginView.hidden = true;
+            dashboardView.hidden = false;
+            resetIdleTimer();
+            await fetchLeads();
+          } catch (err) {
+            showAlert(loginAlert, err && err.message ? err.message : 'Authentication failed.');
+          } finally {
+            loginSubmitBtn.disabled = false;
+            loginSubmitBtn.textContent = 'Sign In Securely';
+          }
+        });
+      }
+
+      if (searchInput) searchInput.addEventListener('input', renderLeads);
+      if (statusFilter) statusFilter.addEventListener('change', renderLeads);
+      if (refreshBtn) refreshBtn.addEventListener('click', fetchLeads);
+      if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportCsv);
+      if (logoutBtn) logoutBtn.addEventListener('click', function() {
+        clearSession('Signed out securely.');
+      });
+    })();
+  </script>
+</body>
+</html>

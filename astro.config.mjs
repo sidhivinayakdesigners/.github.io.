@@ -11,7 +11,8 @@ export default defineConfig({
         !page.includes('/blog/ghansoli-2bhk-3bhk-interior-cost-guide') &&
         !page.includes('/calculator-result') &&
         !page.includes('/kitchen-calculator-result') &&
-        !page.includes('/wardrobe-calculator-result'),
+        !page.includes('/wardrobe-calculator-result') &&
+        !page.includes('/admin'),
       serialize(item) {
         item.lastmod = new Date().toISOString();
         return item;

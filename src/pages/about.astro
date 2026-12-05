@@ -30,26 +30,28 @@ const schema = `{
       "name": "Siddhivinayak Designers",
       "foundingDate": "1999",
       "description": "Premium turnkey interior design firm in Navi Mumbai with 25+ years experience and 500+ delivered projects.",
-      "founder": {
-        "@type": "Person",
-        "name": "Dattatray Machale",
-        "jobTitle": "Founder"
-      },
-      "employee": [
+      "founder": [
         {
           "@type": "Person",
-          "name": "Dattatray Machale",
+          "name": "Siddhesh Machale",
           "jobTitle": "Founder"
         },
         {
           "@type": "Person",
+          "name": "Er. Rhythm S. Patil",
+          "jobTitle": "Co-Founder"
+        }
+      ],
+      "employee": [
+        {
+          "@type": "Person",
           "name": "Siddhesh Machale",
-          "jobTitle": "Lead Interior Designer"
+          "jobTitle": "Founder & Lead Interior Designer"
         },
         {
           "@type": "Person",
           "name": "Er. Rhythm S. Patil",
-          "jobTitle": "Lead Civil Engineer"
+          "jobTitle": "Co-Founder & Lead Civil Engineer"
         },
         {
           "@type": "Person",
@@ -111,19 +113,19 @@ const bodyContent = `
 
     <div class="d-flex flex-column gap-4 gap-lg-5 mb-5" id="directorsGroup">
       
-      <!-- ================= MEMBER 1: DATTATRAY MACHALE ================= -->
+      <!-- ================= MEMBER 1: SIDDHESH MACHALE ================= -->
       <div class="team-card-row team-card-item rounded-4 p-3 p-md-4 p-lg-5" data-category="directors">
         <div class="row g-4 g-lg-5 align-items-center">
           
-          <!-- BIG PHOTO COLUMN (520px height, High-Impact Visual) -->
+          <!-- BIG PHOTO COLUMN (520px height) -->
           <div class="col-12 col-md-5 col-lg-5">
             <div class="big-portrait-frame rounded-4 overflow-hidden position-relative shadow-2xl">
               <img 
-                src="/assets/images/team/dattatray-machale.jpg" 
-                alt="Dattatray Machale - Founder" 
+                src="/assets/images/team/siddhesh-machale.jpg" 
+                alt="Siddhesh Machale - Founder" 
                 class="big-portrait-img w-100" 
                 style="object-position: center 15%;"
-                width="1024" height="683"
+                width="1024" height="682"
                 loading="eager" 
               />
               <div class="portrait-shimmer-sweep"></div>
@@ -139,66 +141,13 @@ const bodyContent = `
             <div class="ps-lg-2">
               <div class="mb-2">
                 <span class="sub-role-label"><span class="role-pulse-beacon"></span> FOUNDER</span>
-                <h3 class="member-name font-luxury mb-0">Dattatray Machale</h3>
-              </div>
-
-              <div class="lux-card-divider my-2.5"></div>
-
-              <!-- Refined, Crisp Small Descriptions -->
-              <p class="member-desc-p mb-3.5">
-                Foundational leader of Siddhivinayak Designers with <strong>25+ years of master civil experience</strong>, delivering 500+ turnkey homes across Navi Mumbai. Directly governs our 30+ in-house craftsmen, structural alterations, and lifetime waterproofing.
-              </p>
-
-              <!-- Action Connect Buttons -->
-              <div class="d-flex flex-wrap gap-2 align-items-center">
-                <a href="https://wa.me/919892668429?text=Hi%20Dattatray%20Machale,%20I%20would%20like%20to%20consult%20about%20civil%20renovations%20and%20home%20interiors." target="_blank" class="btn btn-connect-wa px-3.5 py-1.5 rounded-pill">
-                  <i class="fab fa-whatsapp me-1.5"></i> Consult on WhatsApp
-                </a>
-                <a href="tel:+919892668429" class="btn btn-connect-call px-3.5 py-1.5 rounded-pill">
-                  <i class="fas fa-phone-alt me-1.5 text-teal"></i> +91 98926 68429
-                </a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- ================= MEMBER 2: SIDDHESH MACHALE ================= -->
-      <div class="team-card-row team-card-item rounded-4 p-3 p-md-4 p-lg-5" data-category="directors">
-        <div class="row g-4 g-lg-5 align-items-center">
-          
-          <!-- BIG PHOTO COLUMN (520px height) -->
-          <div class="col-12 col-md-5 col-lg-5 order-md-2">
-            <div class="big-portrait-frame rounded-4 overflow-hidden position-relative shadow-2xl">
-              <img 
-                src="/assets/images/team/siddhesh-machale.jpg" 
-                alt="Siddhesh Machale - Lead Interior Designer" 
-                class="big-portrait-img w-100" 
-                style="object-position: center 15%;"
-                width="1024" height="682"
-                loading="eager" 
-              />
-              <div class="portrait-shimmer-sweep"></div>
-              <div class="portrait-role-pill">
-                <i class="fas fa-pencil-ruler text-info me-1"></i> Lead Interior Designer
-              </div>
-              <div class="portrait-corner-accent"></div>
-            </div>
-          </div>
-
-          <!-- REFINED SMALL TEXT COLUMN -->
-          <div class="col-12 col-md-7 col-lg-7 order-md-1">
-            <div class="pe-lg-2">
-              <div class="mb-2">
-                <span class="sub-role-label"><span class="role-pulse-beacon"></span> LEAD INTERIOR DESIGNER</span>
                 <h3 class="member-name font-luxury mb-0">Siddhesh Machale</h3>
               </div>
 
               <div class="lux-card-divider my-2.5"></div>
 
               <p class="member-desc-p mb-3.5">
-                Directs business operations, transparent budgeting, and German CNC modular manufacturing. Oversees European hardware integration (Hettich, Hafele) and guarantees contractual 45-day handovers with itemized BOQs.
+                Founder and Lead Interior Designer directing business operations, transparent budgeting, and German CNC modular manufacturing. Oversees European hardware integration (Hettich, Hafele) and guarantees contractual 45-day handovers with itemized BOQs.
               </p>
 
               <!-- Action Connect Buttons -->
@@ -216,16 +165,16 @@ const bodyContent = `
         </div>
       </div>
 
-      <!-- ================= MEMBER 3: ER. RHYTHM S. PATIL ================= -->
+      <!-- ================= MEMBER 2: ER. RHYTHM S. PATIL ================= -->
       <div class="team-card-row team-card-item rounded-4 p-3 p-md-4 p-lg-5" data-category="directors">
         <div class="row g-4 g-lg-5 align-items-center">
           
           <!-- BIG PHOTO COLUMN (520px height) -->
-          <div class="col-12 col-md-5 col-lg-5">
+          <div class="col-12 col-md-5 col-lg-5 order-md-2">
             <div class="big-portrait-frame rounded-4 overflow-hidden position-relative shadow-2xl">
               <img 
                 src="/assets/images/team/rhythm-patil.jpg" 
-                alt="Er. Rhythm S. Patil - Lead Civil Engineer" 
+                alt="Er. Rhythm S. Patil - Co-Founder" 
                 class="big-portrait-img w-100" 
                 style="object-position: center 20%;" 
                 width="1536" height="1024"
@@ -233,24 +182,24 @@ const bodyContent = `
               />
               <div class="portrait-shimmer-sweep"></div>
               <div class="portrait-role-pill">
-                <i class="fas fa-hard-hat text-teal me-1"></i> Lead Civil Engineer
+                <i class="fas fa-award text-teal me-1"></i> Co-Founder
               </div>
               <div class="portrait-corner-accent"></div>
             </div>
           </div>
 
           <!-- REFINED SMALL TEXT COLUMN -->
-          <div class="col-12 col-md-7 col-lg-7">
-            <div class="ps-lg-2">
+          <div class="col-12 col-md-7 col-lg-7 order-md-1">
+            <div class="pe-lg-2">
               <div class="mb-2">
-                <span class="sub-role-label"><span class="role-pulse-beacon"></span> LEAD CIVIL ENGINEER</span>
+                <span class="sub-role-label"><span class="role-pulse-beacon"></span> CO-FOUNDER</span>
                 <h3 class="member-name font-luxury mb-0">Er. Rhythm S. Patil</h3>
               </div>
 
               <div class="lux-card-divider my-2.5"></div>
 
               <p class="member-desc-p mb-3.5">
-                Oversees site engineering, 3D structural mapping, and turnkey luxury handovers. Personally enforces on-site quality benchmarks across high-rises and penthouses through a strict 54-point delivery checklist.
+                Co-Founder and Lead Civil Engineer overseeing site engineering, 3D structural mapping, and turnkey luxury handovers. Personally enforces on-site quality benchmarks across high-rises and penthouses through a strict 54-point delivery checklist.
               </p>
 
               <!-- Action Connect Buttons -->
@@ -281,7 +230,7 @@ const bodyContent = `
             25+ Years of Master Turnkey Craftsmanship in Navi Mumbai
           </h2>
           <p class="mb-3" style="font-size: 0.95rem; line-height: 1.7; color: #475569;">
-            Founded in 1999 by Dattatray Machale as a specialized civil contracting and architectural carpentry workshop in Sector 23 Kopar Khairane, Siddhivinayak Designers has grown into one of Navi Mumbai's most trusted end-to-end luxury interior firms. Over the past quarter-century, we have completed more than 500 premium residential and commercial handovers across Kopar Khairane, Vashi, Seawoods, Kharghar, Ulwe, Panvel, Ghansoli, and Palm Beach Road. Today, homeowners can consult our interior architects in person at our physical experience centres and studios across **Kharghar** (opp. Little World Mall, Sector 8), **Ghansoli** (Talvali), and **Kopar Khairane** (Sector 23).
+            Established in 1999 as a specialized civil contracting and architectural carpentry workshop in Sector 23 Kopar Khairane, Siddhivinayak Designers—led by Founder Siddhesh Machale and Co-Founder Er. Rhythm S. Patil—has grown into one of Navi Mumbai's most trusted end-to-end luxury interior firms. Over the past quarter-century, we have completed more than 500 premium residential and commercial handovers across Kopar Khairane, Vashi, Seawoods, Kharghar, Ulwe, Panvel, Ghansoli, and Palm Beach Road. Today, homeowners can consult our interior architects in person at our physical experience centres and studios across <strong>Kharghar</strong> (opp. Little World Mall, Sector 8), <strong>Ghansoli</strong> (Talvali), and <strong>Kopar Khairane</strong> (Sector 23).
           </p>
           <p class="mb-4" style="font-size: 0.95rem; line-height: 1.7; color: #475569;">
             Unlike modern aggregator platforms that broker your dream home to unknown third-party contractors, Siddhivinayak Designers operates with 100% in-house teams. Every blueprint, false ceiling grid, customized modular carcass, and electrical circuit is executed directly by our 30+ veteran artisans under the rigorous personal supervision of our executive directors and civil engineers.
